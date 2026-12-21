@@ -24,7 +24,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: 4. Chuẩn bị thư mục web & cấu hình Capacitor
+      - name: 4. Chuẩn bị thư mục web & cài Capacitor (kèm plugin nút Back Android)
         run: |
           mkdir -p www assets
           if [ ! -f index.html ]; then
@@ -34,7 +34,7 @@ jobs:
           cp index.html www/index.html
 
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/app@6
           npm install -D @capacitor/assets sharp
 
           cat << 'EOF' > capacitor.config.json
@@ -42,6 +42,9 @@ jobs:
             "appId": "com.cp.baocaochongiong",
             "appName": "BAO CAO CHON GIONG",
             "webDir": "www",
+            "android": {
+              "allowMixedContent": true
+            },
             "server": {
               "androidScheme": "https"
             }
@@ -92,7 +95,7 @@ jobs:
           EOF
           node make-icons.js
 
-      - name: 6. Khởi tạo dự án Android, gắn Icon con heo & đồng bộ code
+      - name: 6. Khởi tạo dự án Android, gắn Icon con heo & đồng bộ plugin
         run: |
           npx cap add android
           npx cap sync android
