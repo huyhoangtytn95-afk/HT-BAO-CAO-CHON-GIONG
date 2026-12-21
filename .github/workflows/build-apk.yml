@@ -26,7 +26,7 @@ jobs:
 
       - name: 4. Chuẩn bị thư mục web & cấu hình Capacitor
         run: |
-          mkdir -p www
+          mkdir -p www assets
           if [ ! -f index.html ]; then
             echo "LỖI: Không tìm thấy file index.html ở thư mục gốc của kho GitHub!"
             exit 1
@@ -35,6 +35,7 @@ jobs:
 
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install -D @capacitor/assets sharp
 
           cat << 'EOF' > capacitor.config.json
           {
@@ -47,18 +48,63 @@ jobs:
           }
           EOF
 
-      - name: 5. Khởi tạo dự án Android & đồng bộ code
+      - name: 5. Tạo Icon hình con heo nền xanh lá cho App
+        run: |
+          cat << 'EOF' > make-icons.js
+          const sharp = require('sharp');
+
+          async function run() {
+            const pigPaths = `
+              <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M60 60L38 40c-5-4-12 0-10 7l10 32"/>
+                <path d="M132 60l22-20c5-4 12 0 10 7l-10 32"/>
+                <circle cx="96" cy="106" r="58"/>
+                <circle cx="74" cy="92" r="7" fill="#ffffff" stroke="none"/>
+                <circle cx="118" cy="92" r="7" fill="#ffffff" stroke="none"/>
+                <ellipse cx="96" cy="124" rx="26" ry="17"/>
+                <circle cx="87" cy="124" r="4.5" fill="#ffffff" stroke="none"/>
+                <circle cx="105" cy="124" r="4.5" fill="#ffffff" stroke="none"/>
+              </g>
+            `;
+
+            const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" fill="#15803d"/>${pigPaths}</svg>`;
+            const fgSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><g transform="translate(28.8, 28.8) scale(0.7)">${pigPaths}</g></svg>`;
+
+            await sharp(Buffer.from(fullSvg)).resize(1024, 1024).png().toFile('assets/icon-only.png');
+            await sharp(Buffer.from(fgSvg)).resize(1024, 1024).png().toFile('assets/icon-foreground.png');
+            await sharp({
+              create: { width: 1024, height: 1024, channels: 4, background: '#15803d' }
+            }).png().toFile('assets/icon-background.png');
+
+            const splashPig = await sharp(Buffer.from(fullSvg)).resize(560, 560).png().toBuffer();
+            await sharp({
+              create: { width: 2732, height: 2732, channels: 4, background: '#14532d' }
+            })
+              .composite([{ input: splashPig, gravity: 'center' }])
+              .png()
+              .toFile('assets/splash.png');
+          }
+
+          run().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+          node make-icons.js
+
+      - name: 6. Khởi tạo dự án Android, gắn Icon con heo & đồng bộ code
         run: |
           npx cap add android
           npx cap sync android
+          npx @capacitor/assets generate --android
 
-      - name: 6. Biên dịch file cài đặt Android (.APK)
+      - name: 7. Biên dịch file cài đặt Android (.APK)
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: 7. Xuất file APK để tải về
+      - name: 8. Xuất file APK để tải về
         uses: actions/upload-artifact@v4
         with:
           name: BAO-CAO-CHON-GIONG-APK
