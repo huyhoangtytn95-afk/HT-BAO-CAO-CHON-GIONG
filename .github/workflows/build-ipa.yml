@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 3. Chuẩn bị thư mục web & cấu hình Capacitor iOS
+      - name: 3. Chuẩn bị thư mục web & cài Capacitor iOS
         run: |
           mkdir -p www assets
           if [ ! -f index.html ]; then
@@ -28,7 +28,7 @@ jobs:
           cp index.html www/index.html
 
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6 @capacitor/app@6
           npm install -D @capacitor/assets sharp
 
           cat << 'EOF' > capacitor.config.json
@@ -36,13 +36,17 @@ jobs:
             "appId": "com.cp.baocaochongiong",
             "appName": "BAO CAO CHON GIONG",
             "webDir": "www",
+            "ios": {
+              "contentInset": "automatic",
+              "allowsLinkPreview": false
+            },
             "server": {
               "iosScheme": "capacitor"
             }
           }
           EOF
 
-      - name: 4. Tạo Icon hình con heo nền xanh lá giống bản Android
+      - name: 4. Tạo Icon hình con heo nền xanh lá & màn hình chờ Splash
         run: |
           cat << 'EOF' > make-icons.js
           const sharp = require('sharp');
@@ -90,13 +94,26 @@ jobs:
           EOF
           node make-icons.js
 
-      - name: 5. Khởi tạo dự án iOS, gắn Icon con heo & đồng bộ code
+      - name: 5. Khởi tạo dự án iOS, gắn Icon & cấu hình quyền Info.plist
         env:
           LANG: en_US.UTF-8
         run: |
           npx cap add ios
           npx cap sync ios
           npx @capacitor/assets generate --ios
+
+          PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Ứng dụng cần truy cập thư viện ảnh để tải ảnh chữ ký lên phiếu báo cáo.'" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :NSPhotoLibraryUsageDescription 'Ứng dụng cần truy cập thư viện ảnh để tải ảnh chữ ký lên phiếu báo cáo.'" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Ứng dụng cần quyền camera để chụp ảnh chữ ký.'" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :NSCameraUsageDescription 'Ứng dụng cần quyền camera để chụp ảnh chữ ký.'" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :UIFileSharingEnabled true" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :LSSupportsOpeningDocumentsInPlace true" "$PLIST"
 
       - name: 6. Biên dịch & đóng gói file .IPA (Unsigned)
         run: |
