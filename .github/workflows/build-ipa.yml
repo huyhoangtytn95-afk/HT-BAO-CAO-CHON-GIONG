@@ -1,0 +1,85 @@
+name: Build iOS IPA - BAO CAO CHON GIONG
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+
+    steps:
+      - name: 1. Tải mã nguồn từ kho GitHub
+        uses: actions/checkout@v4
+
+      - name: 2. Cài đặt Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3. Chuẩn bị thư mục web & cấu hình Capacitor iOS
+        run: |
+          mkdir -p www
+          if [ ! -f index.html ]; then
+            echo "LỖI: Không tìm thấy file index.html ở thư mục gốc của kho GitHub!"
+            exit 1
+          fi
+          cp index.html www/index.html
+
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
+
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.cp.baocaochongiong",
+            "appName": "BAO CAO CHON GIONG",
+            "webDir": "www",
+            "server": {
+              "iosScheme": "capacitor"
+            }
+          }
+          EOF
+
+      - name: 4. Khởi tạo dự án iOS & đồng bộ code
+        env:
+          LANG: en_US.UTF-8
+        run: |
+          npx cap add ios
+          npx cap sync ios
+
+      - name: 5. Biên dịch & đóng gói file .IPA (Unsigned)
+        run: |
+          cd ios/App
+          if [ -d "App.xcworkspace" ]; then
+            xcodebuild -workspace App.xcworkspace \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build
+          else
+            xcodebuild -project App.xcodeproj \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build
+          fi
+
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r BAO-CAO-CHON-GIONG.ipa Payload
+
+      - name: 6. Xuất file IPA để tải về
+        uses: actions/upload-artifact@v4
+        with:
+          name: BAO-CAO-CHON-GIONG-IPA
+          path: ios/App/BAO-CAO-CHON-GIONG.ipa
+          retention-days: 30
