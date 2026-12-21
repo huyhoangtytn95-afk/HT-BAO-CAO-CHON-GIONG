@@ -5736,7 +5736,10 @@
             phieucan: { title: 'Phiếu Cân Heo Giống', sub: 'C.P Việt Nam - Chi nhánh NM3 Hà Nội' }
         };
 
-        function switchTab(tabName, isEditing = false) {
+        let currentActiveTab = 'home';
+
+        function switchTab(tabName, isEditing = false, fromPopState = false) {
+            currentActiveTab = tabName;
             document.body.classList.remove('cg-print-active', 'lm-print-active');
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
             const panel = document.getElementById(`tab-${tabName}`);
@@ -5761,6 +5764,15 @@
             if (tabName === 'chuyengiong') requestAnimationFrame(cgFitPreview);
             if (tabName === 'laymau') requestAnimationFrame(lmFitPreview);
             if (tabName === 'phieucan') pcRenderSlipList();
+
+            // Ghi lịch sử để nút Back trên trình duyệt / WebView Android quay về Trang chủ
+            if (!fromPopState && tabName !== 'home') {
+                try {
+                    if (!history.state || history.state.tab !== tabName) {
+                        history.pushState({ tab: tabName }, '', `#${tabName}`);
+                    }
+                } catch (_e) {}
+            }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -8805,6 +8817,79 @@
         }
 
         // ==========================================
+        // TỐI ƯU NÚT BACK PHÍA DƯỚI MÁY ANDROID -> QUAY VỀ TRANG CHỦ
+        // ==========================================
+        let lastAndroidBackTs = 0;
+
+        function closeAnyOpenModal() {
+            const modalIds = ['delete-modal', 'pc-confirm-modal', 'sync-modal'];
+            for (const id of modalIds) {
+                const m = document.getElementById(id);
+                if (m && m.classList.contains('open')) {
+                    m.classList.remove('open');
+                    if (id === 'delete-modal') pendingDeleteId = null;
+                    if (id === 'pc-confirm-modal') pcPendingModalAction = null;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function handleAndroidBackAction() {
+            // 1. Nếu đang mở hộp thoại popup -> đóng hộp thoại trước
+            if (closeAnyOpenModal()) return true;
+
+            // 2. Nếu đang ở bất kỳ tab con nào -> quay về Tab Trang chủ
+            if (currentActiveTab !== 'home') {
+                switchTab('home', false, true);
+                try {
+                    if (history.state && history.state.tab !== 'home') {
+                        history.replaceState({ tab: 'home' }, '', '#home');
+                    }
+                } catch (_e) {}
+                return true;
+            }
+
+            // 3. Đang ở Trang chủ: bấm Back 2 lần trong 2 giây để thoát App an toàn
+            const now = Date.now();
+            if (now - lastAndroidBackTs < 2000) {
+                const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+                if (capApp && typeof capApp.exitApp === 'function') {
+                    capApp.exitApp();
+                }
+                return false;
+            }
+            lastAndroidBackTs = now;
+            showToast('Bấm Back lần nữa để thoát ứng dụng');
+            return true;
+        }
+
+        function initAndroidBackButtonSupport() {
+            try {
+                history.replaceState({ tab: 'home' }, '', '#home');
+            } catch (_e) {}
+
+            // Hỗ trợ nút Back vật lý / cử chỉ vuốt Back trên App APK (Capacitor @capacitor/app)
+            const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+            if (capApp && typeof capApp.addListener === 'function') {
+                capApp.addListener('backButton', () => {
+                    handleAndroidBackAction();
+                });
+            }
+
+            // Hỗ trợ nút Back khi chạy trên Chrome Android / PWA
+            window.addEventListener('popstate', () => {
+                if (closeAnyOpenModal()) {
+                    try { history.pushState({ tab: currentActiveTab }, '', `#${currentActiveTab}`); } catch (_e) {}
+                    return;
+                }
+                if (currentActiveTab !== 'home') {
+                    switchTab('home', false, true);
+                }
+            });
+        }
+
+        // ==========================================
         // GẮN SỰ KIỆN CHUNG & KHỞI CHẠY ỨNG DỤNG
         // ==========================================
         document.querySelectorAll('[data-go-tab]').forEach(btn => {
@@ -8963,6 +9048,7 @@
         updateHomeMenuCounts();
         updateSyncUI('online');
         initAndroidPwaSupport();
+        initAndroidBackButtonSupport();
         if (getSyncUrl() && getSyncProvider(getSyncUrl()) === 'google') {
             syncFromCloud(true);
         }
