@@ -1,0 +1,66 @@
+name: Build Android APK - BAO CAO CHON GIONG
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Tải mã nguồn từ kho GitHub
+        uses: actions/checkout@v4
+
+      - name: 2. Cài đặt Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3. Cài đặt Java 17 (cho Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 4. Chuẩn bị thư mục web & cấu hình Capacitor
+        run: |
+          mkdir -p www
+          if [ ! -f index.html ]; then
+            echo "LỖI: Không tìm thấy file index.html ở thư mục gốc của kho GitHub!"
+            exit 1
+          fi
+          cp index.html www/index.html
+
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.cp.baocaochongiong",
+            "appName": "BAO CAO CHON GIONG",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
+
+      - name: 5. Khởi tạo dự án Android & đồng bộ code
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: 6. Biên dịch file cài đặt Android (.APK)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: 7. Xuất file APK để tải về
+        uses: actions/upload-artifact@v4
+        with:
+          name: BAO-CAO-CHON-GIONG-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
