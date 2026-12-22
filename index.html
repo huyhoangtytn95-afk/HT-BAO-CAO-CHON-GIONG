@@ -81,16 +81,20 @@
             display: flex;
             flex-direction: column;
             box-shadow: var(--shadow-lg);
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         /* ==========================================
            HEADER CỐ ĐỊNH
            ========================================== */
         .app-header {
-            position: sticky;
+            position: fixed;
             top: 0;
-            z-index: 30;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 500px;
+            z-index: 40;
             background: linear-gradient(135deg, var(--primary-deep), var(--primary));
             color: #ffffff;
             padding: 14px 16px;
@@ -223,7 +227,7 @@
            ========================================== */
         .app-main {
             flex: 1;
-            padding: 14px 14px 48px 14px;
+            padding: 78px 14px 48px 14px;
         }
 
         .tab-panel {
@@ -2792,6 +2796,13 @@
             font-weight: 700;
         }
 
+        .report-info-chip.chip-locked {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #334155;
+            font-weight: 700;
+        }
+
         .report-type-tag {
             flex-shrink: 0;
             font-size: 10.5px;
@@ -2828,7 +2839,7 @@
 
         .report-file-actions {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr 36px;
+            grid-template-columns: 1fr 1fr 1fr 36px;
             gap: 6px;
             padding-top: 9px;
             border-top: 1px solid var(--border-light);
@@ -3056,10 +3067,11 @@
                 </div>
                 <div style="min-width: 0;">
                     <h1 id="header-title" class="header-title">HỆ THỐNG BÁO CÁO CHỌN GIỐNG</h1>
-                    <p id="header-subtitle" class="header-sub">Di truyền giống heo CP miền bắc - v0.0.1</p>
+                    <p id="header-subtitle" class="header-sub">Di truyền giống heo CP miền bắc</p>
                 </div>
             </div>
             <div class="header-sync-group">
+                <span style="font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.32);color:#fff;white-space:nowrap;">v0.0.2</span>
                 <button type="button" id="android-install-btn" class="offline-badge hidden" title="Cài đặt ứng dụng lên màn hình chính Android">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -3203,11 +3215,6 @@
 
             <!-- ================= TAB 2: THÊM MỚI / CHỈNH SỬA ĐÁNH GIÁ DỊCH TỄ ================= -->
             <section id="tab-form" class="tab-panel">
-                <button type="button" class="back-home-btn" data-go-tab="home">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                    Quay lại Trang chủ
-                </button>
-
                 <div class="farm-link-bar" data-link-bar="eval"></div>
 
                 <form id="eval-form" novalidate>
@@ -3387,11 +3394,10 @@
                         <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">Hủy</button>
                         <button type="submit" id="submit-btn" class="btn btn-primary">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                                <polyline points="7 3 7 8 15 8"></polyline>
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                             </svg>
-                            Lưu phiếu đánh giá
+                            🔒 Lưu &amp; Khóa phiếu
                         </button>
                     </div>
                 </form>
@@ -3399,11 +3405,6 @@
 
             <!-- ================= TAB 3: TỔNG HỢP FILE & XEM NHANH PHIẾU DỌC ================= -->
             <section id="tab-report" class="tab-panel">
-                <button type="button" class="back-home-btn" data-go-tab="home">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                    Quay lại Trang chủ
-                </button>
-
                 <!-- Thẻ tổng hợp tất cả phiếu (cân đối phía trên 4 ô KPI) -->
                 <button type="button" class="report-total-banner kpi-active" data-rep-kpi="all">
                     <div class="report-total-left">
@@ -3499,6 +3500,10 @@
                         <span class="report-type-tag tag-eval" id="preview-badge">Chuẩn A4</span>
                     </div>
 
+                    <div style="background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;margin-bottom:10px;">
+                        🔒 Phiếu đã khóa chỉnh sửa — Chỉ cho phép Xem, Xuất Excel, Xuất PDF hoặc Xóa
+                    </div>
+
                     <div id="vertical-preview-meta"></div>
 
                     <div id="vertical-preview-table-wrap" class="preview-scroll">
@@ -3534,11 +3539,6 @@
 
             <!-- ================= TAB 4: BIÊN BẢN ĐGSK HEO GIỐNG ================= -->
             <section id="tab-chuyengiong" class="tab-panel">
-                <button type="button" class="back-home-btn cg-no-print" data-go-tab="home">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                    Quay lại Trang chủ
-                </button>
-
                 <div class="farm-link-bar cg-no-print" data-link-bar="cg"></div>
 
                 <!-- Danh sách biên bản đã lưu -->
@@ -3553,15 +3553,14 @@
                 <!-- Thanh thao tác nhanh -->
                 <div class="cg-section-card cg-no-print">
                     <div class="cg-section-title" style="margin-bottom: 6px;">
-                        <span id="cg-editor-mode-label">Biên bản đang mở</span>
+                        <span id="cg-editor-mode-label">Biên bản mới</span>
                     </div>
-                    <div class="cg-action-bar" style="margin-top: 6px;">
-                        <button type="button" id="cg-save-btn" class="btn btn-primary" style="padding: 11px 10px; font-size: 13px;">Lưu biên bản</button>
-                        <button type="button" id="cg-export-xlsx-btn" class="btn btn-blue" style="padding: 11px 10px; font-size: 13px;">Xuất Excel (.xlsx)</button>
+                    <div style="margin-top: 6px;">
+                        <button type="button" id="cg-save-btn" class="btn btn-primary" style="width: 100%; padding: 11px 10px; font-size: 13.5px;">🔒 Lưu &amp; Khóa biên bản</button>
                     </div>
                     <div class="cg-action-bar">
+                        <button type="button" id="cg-export-xlsx-btn" class="btn btn-blue" style="padding: 10px 10px; font-size: 13px;">Xuất Excel (.xlsx)</button>
                         <button type="button" id="cg-export-pdf-btn" class="btn btn-pdf" style="padding: 10px 10px; font-size: 13px;">Xuất PDF (.pdf)</button>
-                        <button type="button" id="cg-print-btn" class="btn btn-secondary" style="padding: 10px 10px; font-size: 13px;">In A4</button>
                     </div>
                 </div>
 
@@ -4084,11 +4083,6 @@
 
             <!-- ================= TAB 5: ĐGSK HEO TRƯỚC KHI LẤY MẪU ================= -->
             <section id="tab-laymau" class="tab-panel">
-                <button type="button" class="back-home-btn lm-no-print" data-go-tab="home">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                    Quay lại Trang chủ
-                </button>
-
                 <div class="farm-link-bar lm-no-print" data-link-bar="lm"></div>
 
                 <!-- Danh sách phiếu đã lưu -->
@@ -4103,15 +4097,14 @@
                 <!-- Thanh thao tác nhanh -->
                 <div class="cg-section-card lm-no-print">
                     <div class="cg-section-title" style="margin-bottom: 6px;">
-                        <span id="lm-editor-mode-label">Phiếu đang mở</span>
+                        <span id="lm-editor-mode-label">Phiếu mới</span>
                     </div>
-                    <div class="cg-action-bar" style="margin-top: 6px;">
-                        <button type="button" id="lm-save-btn" class="btn btn-primary" style="padding: 11px 10px; font-size: 13px;">Lưu phiếu</button>
-                        <button type="button" id="lm-export-xlsx-btn" class="btn btn-blue" style="padding: 11px 10px; font-size: 13px;">Xuất Excel (.xlsx)</button>
+                    <div style="margin-top: 6px;">
+                        <button type="button" id="lm-save-btn" class="btn btn-primary" style="width: 100%; padding: 11px 10px; font-size: 13.5px;">🔒 Lưu &amp; Khóa phiếu</button>
                     </div>
                     <div class="cg-action-bar">
+                        <button type="button" id="lm-export-xlsx-btn" class="btn btn-blue" style="padding: 10px 10px; font-size: 13px;">Xuất Excel (.xlsx)</button>
                         <button type="button" id="lm-export-pdf-btn" class="btn btn-pdf" style="padding: 10px 10px; font-size: 13px;">Xuất PDF (.pdf)</button>
-                        <button type="button" id="lm-print-btn" class="btn btn-secondary" style="padding: 10px 10px; font-size: 13px;">In A4</button>
                     </div>
                 </div>
 
@@ -4379,11 +4372,6 @@
 
             <!-- ================= TAB 6: CÁM ĂN & TỶ LỆ CHẾT ================= -->
             <section id="tab-tinhcam" class="tab-panel">
-                <button type="button" class="back-home-btn" data-go-tab="home">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                    Quay lại Trang chủ
-                </button>
-
                 <!-- Tiêu đề & nút làm mới -->
                 <div class="section-card" style="margin-bottom: 12px; padding: 12px 14px;">
                     <div class="section-heading" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">
@@ -4436,11 +4424,6 @@
 
             <!-- ================= TAB 7: PHIẾU CÂN HEO GIỐNG NỘI BỘ ================= -->
             <section id="tab-phieucan" class="tab-panel">
-                <button type="button" class="back-home-btn" data-go-tab="home">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                    Quay lại Trang chủ
-                </button>
-
                 <!-- Chuyển nhanh giữa Danh sách phiếu cân & Nhập cân -->
                 <div class="pc-mode-switcher" style="margin-bottom: 12px;">
                     <button type="button" id="pc-view-list-btn" class="pc-mode-btn active">
@@ -4964,7 +4947,7 @@
 
                         <div class="form-actions">
                             <button type="button" id="pc-cancel-slip-edit-btn" class="btn btn-secondary hidden">Hủy sửa</button>
-                            <button type="submit" id="pc-save-slip-btn" class="btn btn-primary">Lưu phiếu cân</button>
+                            <button type="submit" id="pc-save-slip-btn" class="btn btn-primary">🔒 Lưu &amp; Khóa phiếu cân</button>
                         </div>
                     </form>
                 </div>
@@ -5494,7 +5477,9 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw !== null) {
                     const parsed = JSON.parse(raw);
-                    evaluations = Array.isArray(parsed) ? parsed.filter(item => item && item.id !== 'sample-lcc-2026') : [];
+                    evaluations = Array.isArray(parsed)
+                        ? parsed.filter(item => item && item.id !== 'sample-lcc-2026').map(item => ({ ...item, locked: true }))
+                        : [];
                 } else {
                     evaluations = [];
                 }
@@ -5727,7 +5712,7 @@
         // ĐIỀU HƯỚNG GIỮA TRANG CHỦ VÀ CÁC MÀN HÌNH CON
         // ==========================================
         const tabMeta = {
-            home: { title: 'HỆ THỐNG BÁO CÁO CHỌN GIỐNG', sub: 'Di truyền giống heo CP miền bắc - v0.0.1' },
+            home: { title: 'HỆ THỐNG BÁO CÁO CHỌN GIỐNG', sub: 'Di truyền giống heo CP miền bắc' },
             form: { title: 'Đánh Giá Dịch Tễ', sub: 'Chấm điểm ATSH 32 tiêu chí trại hậu bị' },
             laymau: { title: 'ĐGSK Trước Lấy Mẫu', sub: 'Đánh giá sức khỏe heo trước khi lấy mẫu' },
             chuyengiong: { title: 'Biên Bản Chuyển Giống', sub: 'Kiểm tra heo chuyển giống tại trại hậu bị' },
@@ -5982,11 +5967,10 @@
             drawDataUrlOnCanvas('eval-canvas-sig-eval', '');
             document.getElementById('submit-btn').innerHTML = `
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                    <polyline points="7 3 7 8 15 8"></polyline>
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                Lưu phiếu đánh giá
+                🔒 Lưu &amp; Khóa phiếu
             `;
             document.getElementById('cancel-edit-btn').classList.add('hidden');
             applySharedFarmLinkToTab('eval');
@@ -5994,42 +5978,7 @@
         }
 
         window.editEval = function(id) {
-            const item = evaluations.find(e => e.id === id);
-            if (!item) return;
-            resetForm();
-            document.getElementById('eval-id').value = item.id;
-            document.getElementById('farm-name').value = item.farmName || '';
-            document.getElementById('farm-address').value = item.address || '';
-            document.getElementById('eval-date').value = item.date || getTodayStr(0);
-            document.getElementById('barn-workers').value = item.barnWorkers || '';
-            document.getElementById('pig-source').value = item.pigSource || '';
-            document.getElementById('evaluator').value = item.evaluator || '';
-            document.getElementById('eval-notes').value = item.notes || '';
-            document.getElementById('engineer-opinion').value = item.engineerOpinion || '';
-
-            evalSigEngineer = item.sigEngineer || '';
-            evalSigEvaluator = item.sigEvaluator || '';
-            drawDataUrlOnCanvas('eval-canvas-sig-eng', evalSigEngineer);
-            drawDataUrlOnCanvas('eval-canvas-sig-eval', evalSigEvaluator);
-
-            if (item.answers) {
-                CRITERIA_LIST.forEach(c => {
-                    const val = item.answers[c.id];
-                    if (val) {
-                        document.querySelectorAll(`input[name="crit_${c.id}"]`).forEach(r => {
-                            if (r.value === val) r.checked = true;
-                        });
-                    }
-                });
-            }
-            if (item.proposal) {
-                userOverrodeProposal = true;
-                setProposalRadio(item.proposal);
-            }
-            updateCriteriaProgress();
-            document.getElementById('submit-btn').textContent = 'Cập nhật phiếu đánh giá';
-            document.getElementById('cancel-edit-btn').classList.remove('hidden');
-            switchTab('form', true);
+            showToast('Phiếu đã lưu và khóa, không thể chỉnh sửa', 'error');
         };
 
         // ==========================================
@@ -6667,7 +6616,9 @@
             try {
                 const raw = localStorage.getItem(CG_LIST_STORAGE_KEY);
                 const parsed = raw ? JSON.parse(raw) : [];
-                cgRecords = Array.isArray(parsed) ? parsed.filter(r => r && r.id !== 'cg-sample-nam-2026') : [];
+                cgRecords = Array.isArray(parsed)
+                    ? parsed.filter(r => r && r.id !== 'cg-sample-nam-2026').map(r => ({ ...r, locked: true }))
+                    : [];
             } catch (_e) {
                 cgRecords = [];
             }
@@ -6725,7 +6676,7 @@
             drawDataUrlOnCanvas('cg-canvas-sig-left', cgState.sigLeftDataUrl);
             drawDataUrlOnCanvas('cg-canvas-sig-right', cgState.sigRightDataUrl);
             const lbl = document.getElementById('cg-editor-mode-label');
-            if (lbl) lbl.textContent = cgState.id ? `Đang sửa: ${cgState.farmName || 'Biên bản'}` : 'Biên bản mới';
+            if (lbl) lbl.textContent = 'Biên bản mới';
         }
 
         function cgRenderSheet() {
@@ -6830,10 +6781,12 @@
                 <div class="cg-saved-item ${r.id === cgState.id ? 'active-item' : ''}">
                     <div style="min-width:0;flex:1;">
                         <div style="font-size:13.5px;font-weight:700;color:var(--text-main);">${escapeHTML(r.farmName || 'Chưa đặt tên')}</div>
-                        <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(r.transferBarn || '—')} • ${formatDisplayDate(r.transferDate)}</div>
+                        <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(r.transferBarn || '—')} • ${formatDisplayDate(r.transferDate)} • 🔒 Đã khóa</div>
                     </div>
-                    <div style="display:flex;gap:5px;">
-                        <button type="button" class="action-btn edit" onclick="cgOpenRecord('${escapeHTML(r.id)}')">Mở</button>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                        <button type="button" class="action-btn" onclick="cgOpenRecord('${escapeHTML(r.id)}')">Xem</button>
+                        <button type="button" class="action-btn export-quick" onclick="reportExportFile('cg:${escapeHTML(r.id)}', 'xlsx')">Excel</button>
+                        <button type="button" class="action-btn export-pdf" onclick="reportExportFile('cg:${escapeHTML(r.id)}', 'pdf')">PDF</button>
                         <button type="button" class="action-btn delete" onclick="cgDeleteRecord('${escapeHTML(r.id)}')">✕</button>
                     </div>
                 </div>
@@ -6843,10 +6796,7 @@
         window.cgOpenRecord = function(id) {
             const found = cgRecords.find(r => r.id === id);
             if (!found) return;
-            cgState = { ...cgBlankState(), ...found };
-            cgSyncInputs();
-            cgRenderSheet();
-            cgRenderSavedList();
+            openLockedFileInReport(`cg:${id}`, 'Biên bản đã lưu và khóa, chỉ có thể xem hoặc xuất file');
         };
 
         window.cgDeleteRecord = function(id) {
@@ -7032,28 +6982,24 @@
                     document.getElementById('cg-in-farm-name').focus();
                     return;
                 }
-                if (cgState.id) {
-                    const idx = cgRecords.findIndex(r => r.id === cgState.id);
-                    if (idx >= 0) cgRecords[idx] = { ...cgState };
-                    else cgRecords.unshift({ ...cgState });
-                    showToast('Đã cập nhật biên bản chuyển giống');
-                } else {
-                    cgState.id = 'cg-' + Date.now();
-                    cgState.createdAt = Date.now();
-                    cgRecords.unshift({ ...cgState });
-                    showToast('Đã lưu biên bản chuyển giống mới');
-                }
+                const newRec = {
+                    ...cgState,
+                    id: 'cg-' + Date.now(),
+                    locked: true,
+                    createdAt: Date.now()
+                };
+                cgRecords.unshift(newRec);
                 cgSaveRecords();
+                cgState = cgBlankState();
+                applySharedFarmLinkToTab('cg');
                 cgSyncInputs();
+                cgRenderSheet();
                 cgRenderSavedList();
+                openLockedFileInReport(`cg:${newRec.id}`, 'Đã lưu & khóa biên bản chuyển giống');
             });
 
             document.getElementById('cg-export-xlsx-btn').addEventListener('click', () => exportCgExcel(cgState));
             document.getElementById('cg-export-pdf-btn').addEventListener('click', () => exportCgPDF(cgState));
-            document.getElementById('cg-print-btn').addEventListener('click', () => {
-                document.body.classList.add('cg-print-active');
-                window.print();
-            });
             window.addEventListener('resize', cgFitPreview);
         }
 
@@ -7091,7 +7037,9 @@
             try {
                 const raw = localStorage.getItem(LM_LIST_STORAGE_KEY);
                 const parsed = raw ? JSON.parse(raw) : [];
-                lmRecords = Array.isArray(parsed) ? parsed.filter(r => r && r.id !== 'lm-sample-bai-2026') : [];
+                lmRecords = Array.isArray(parsed)
+                    ? parsed.filter(r => r && r.id !== 'lm-sample-bai-2026').map(r => ({ ...r, locked: true }))
+                    : [];
             } catch (_e) {
                 lmRecords = [];
             }
@@ -7125,7 +7073,7 @@
             drawDataUrlOnCanvas('lm-canvas-sig2', lmState.sig2DataUrl);
             drawDataUrlOnCanvas('lm-canvas-sig', lmState.sigDataUrl);
             const lbl = document.getElementById('lm-editor-mode-label');
-            if (lbl) lbl.textContent = lmState.id ? `Đang sửa: ${lmState.farm || 'Phiếu lấy mẫu'}` : 'Phiếu mới';
+            if (lbl) lbl.textContent = 'Phiếu mới';
         }
 
         function lmRenderSheet() {
@@ -7177,10 +7125,12 @@
                 <div class="cg-saved-item ${r.id === lmState.id ? 'active-item' : ''}">
                     <div style="min-width:0;flex:1;">
                         <div style="font-size:13.5px;font-weight:700;color:var(--text-main);">${escapeHTML(r.farm || 'Chưa đặt tên')}</div>
-                        <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(r.barn || '—')} • ${formatDisplayDate(r.date)}</div>
+                        <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(r.barn || '—')} • ${formatDisplayDate(r.date)} • 🔒 Đã khóa</div>
                     </div>
-                    <div style="display:flex;gap:5px;">
-                        <button type="button" class="action-btn edit" onclick="lmOpenRecord('${escapeHTML(r.id)}')">Mở</button>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                        <button type="button" class="action-btn" onclick="lmOpenRecord('${escapeHTML(r.id)}')">Xem</button>
+                        <button type="button" class="action-btn export-quick" onclick="reportExportFile('lm:${escapeHTML(r.id)}', 'xlsx')">Excel</button>
+                        <button type="button" class="action-btn export-pdf" onclick="reportExportFile('lm:${escapeHTML(r.id)}', 'pdf')">PDF</button>
                         <button type="button" class="action-btn delete" onclick="lmDeleteRecord('${escapeHTML(r.id)}')">✕</button>
                     </div>
                 </div>
@@ -7190,10 +7140,7 @@
         window.lmOpenRecord = function(id) {
             const found = lmRecords.find(r => r.id === id);
             if (!found) return;
-            lmState = { ...lmBlankState(), ...found };
-            lmSyncInputs();
-            lmRenderSheet();
-            lmRenderSavedList();
+            openLockedFileInReport(`lm:${id}`, 'Phiếu đã lưu và khóa, chỉ có thể xem hoặc xuất file');
         };
 
         window.lmDeleteRecord = function(id) {
@@ -7365,28 +7312,24 @@
                     document.getElementById('lm-in-farm').focus();
                     return;
                 }
-                if (lmState.id) {
-                    const idx = lmRecords.findIndex(r => r.id === lmState.id);
-                    if (idx >= 0) lmRecords[idx] = { ...lmState };
-                    else lmRecords.unshift({ ...lmState });
-                    showToast('Đã cập nhật phiếu trước lấy mẫu');
-                } else {
-                    lmState.id = 'lm-' + Date.now();
-                    lmState.createdAt = Date.now();
-                    lmRecords.unshift({ ...lmState });
-                    showToast('Đã lưu phiếu trước lấy mẫu mới');
-                }
+                const newRec = {
+                    ...lmState,
+                    id: 'lm-' + Date.now(),
+                    locked: true,
+                    createdAt: Date.now()
+                };
+                lmRecords.unshift(newRec);
                 lmSaveRecords();
+                lmState = lmBlankState();
+                applySharedFarmLinkToTab('lm');
                 lmSyncInputs();
+                lmRenderSheet();
                 lmRenderSavedList();
+                openLockedFileInReport(`lm:${newRec.id}`, 'Đã lưu & khóa phiếu trước lấy mẫu');
             });
 
             document.getElementById('lm-export-xlsx-btn').addEventListener('click', () => exportLmExcel(lmState));
             document.getElementById('lm-export-pdf-btn').addEventListener('click', () => exportLmPDF(lmState));
-            document.getElementById('lm-print-btn').addEventListener('click', () => {
-                document.body.classList.add('lm-print-active');
-                window.print();
-            });
             window.addEventListener('resize', lmFitPreview);
         }
 
@@ -7787,7 +7730,7 @@
             try {
                 const raw = localStorage.getItem(PC_STORAGE_KEY);
                 const parsed = raw ? JSON.parse(raw) : [];
-                pcSlips = Array.isArray(parsed) ? parsed : [];
+                pcSlips = Array.isArray(parsed) ? parsed.map(s => ({ ...s, locked: true })) : [];
             } catch (_e) { pcSlips = []; }
         }
 
@@ -7881,12 +7824,13 @@
                     <div class="pc-slip-footer">
                         <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
                             <span class="pc-truck-badge">Xe: ${escapeHTML(s.truckNo || '—')}</span>
+                            <span class="pc-truck-badge">🔒 Đã khóa</span>
                             ${t.isTruck ? '<span class="pc-mode-chip">🚛 Cân cả xe</span>' : ''}
                         </div>
                         <div class="card-actions">
+                            <button type="button" class="action-btn" onclick="openLockedFileInReport('pc:${escapeHTML(s.id)}')">Xem</button>
                             <button type="button" class="action-btn export-quick" onclick="exportPcExcel('${escapeHTML(s.id)}')">Excel</button>
                             <button type="button" class="action-btn export-pdf" onclick="exportPcPDF('${escapeHTML(s.id)}')">PDF</button>
-                            <button type="button" class="action-btn edit" onclick="pcEditSlip('${escapeHTML(s.id)}')">Sửa</button>
                             <button type="button" class="action-btn delete" onclick="pcAskDeleteSlip('${escapeHTML(s.id)}')">✕</button>
                         </div>
                     </div>
@@ -8141,7 +8085,7 @@
             document.getElementById('pc-pig-type').value = 'Heo hậu bị cái';
             document.getElementById('pc-default-tare').value = '';
             document.getElementById('pc-default-qty').value = '1';
-            document.getElementById('pc-save-slip-btn').textContent = 'Lưu phiếu cân';
+            document.getElementById('pc-save-slip-btn').textContent = '🔒 Lưu & Khóa phiếu cân';
             document.getElementById('pc-cancel-slip-edit-btn').classList.add('hidden');
             pcCurrentRows = [];
             pcCurrentTruckPigs = [];
@@ -8156,61 +8100,7 @@
         }
 
         window.pcEditSlip = function(id) {
-            const s = pcSlips.find(item => item.id === id);
-            if (!s) return;
-            pcResetSlipForm();
-            document.getElementById('pc-slip-id').value = s.id;
-            document.getElementById('pc-slip-no').value = s.slipNo || '';
-            document.getElementById('pc-catch-date').value = s.catchDate || getTodayStr();
-            document.getElementById('pc-gilt-code').value = s.giltCode || '';
-            document.getElementById('pc-gilt-name').value = s.giltName || '';
-            document.getElementById('pc-gilt-addr').value = s.giltAddr || '';
-            document.getElementById('pc-barn-no').value = s.barnNo || '';
-            document.getElementById('pc-sow-code').value = s.sowCode || '';
-            document.getElementById('pc-sow-name').value = s.sowName || '';
-            document.getElementById('pc-sow-addr').value = s.sowAddr || '';
-            document.getElementById('pc-product-code').value = s.productCode || '';
-            document.getElementById('pc-pig-type').value = s.pigType || 'Heo hậu bị cái';
-            document.getElementById('pc-truck-no').value = s.truckNo || '';
-            document.getElementById('pc-order-qty').value = s.orderQty || '';
-            document.getElementById('pc-male-count').value = s.maleCount != null ? s.maleCount : '';
-            document.getElementById('pc-female-count').value = s.femaleCount != null ? s.femaleCount : '';
-            document.getElementById('pc-sign-tech').value = s.signTech || '';
-            document.getElementById('pc-sign-sender').value = s.signSender || '';
-            document.getElementById('pc-sign-receiver').value = s.signReceiver || '';
-            document.getElementById('pc-sign-driver').value = s.signDriver || '';
-            document.getElementById('pc-sign-approver').value = s.signApprover || '';
-            document.getElementById('pc-swn-code').value = s.swnCode || '';
-            document.getElementById('pc-default-tare').value = s.defaultTare ?? '';
-            document.getElementById('pc-default-qty').value = s.defaultQty ?? 1;
-            document.getElementById('pc-t-gross').value = s.truckGross ?? '';
-            document.getElementById('pc-t-tare').value = s.truckTare ?? '';
-            document.getElementById('pc-t-pigs').value = s.truckPigs ?? '';
-            document.getElementById('pc-t-ticket').value = s.scaleTicket || '';
-            document.getElementById('pc-t-station').value = s.scaleStation || '';
-            document.getElementById('pc-t-note').value = s.truckNote || '';
-
-            pcSigs = {
-                tech: (s.sigs && s.sigs.tech) || '',
-                sender: (s.sigs && s.sigs.sender) || '',
-                receiver: (s.sigs && s.sigs.receiver) || '',
-                driver: (s.sigs && s.sigs.driver) || '',
-                approver: (s.sigs && s.sigs.approver) || ''
-            };
-            Object.entries(pcSigs).forEach(([k, url]) => drawDataUrlOnCanvas(`pc-canvas-sig-${k}`, url));
-
-            const savedRows = Array.isArray(s.rows) ? s.rows.map(r => ({ ...r })) : [];
-            if (s.weighMode === 'truck') { pcCurrentRows = []; pcCurrentTruckPigs = savedRows; }
-            else { pcCurrentRows = savedRows; pcCurrentTruckPigs = []; }
-            pcSetWeighMode(s.weighMode === 'truck' ? 'truck' : 'cage');
-            pcResetQuickRowInputs(false);
-            pcResetTruckPigInputs(false);
-            pcRenderCurrentRows();
-            pcRenderTruckPigs();
-            pcUpdateTruckWeighCalc();
-            document.getElementById('pc-save-slip-btn').textContent = 'Cập nhật phiếu cân';
-            document.getElementById('pc-cancel-slip-edit-btn').classList.remove('hidden');
-            pcSwitchSubView('form');
+            showToast('Phiếu cân đã lưu và khóa, không thể chỉnh sửa', 'error');
         };
 
         function pcOpenConfirmModal(title, desc, onConfirm) {
@@ -8463,7 +8353,8 @@
                 const femaleCount = rawFemale === '' ? Math.max(0, totalPigs - maleCount) : (parseInt(rawFemale, 10) || 0);
 
                 const rec = {
-                    id: id || ('pc-' + Date.now()),
+                    id: 'pc-' + Date.now(),
+                    locked: true,
                     weighMode: pcCurrentWeighMode,
                     slipNo: document.getElementById('pc-slip-no').value.trim(),
                     catchDate: document.getElementById('pc-catch-date').value || getTodayStr(),
@@ -8493,21 +8384,15 @@
                     swnCode: document.getElementById('pc-swn-code').value.trim(),
                     sigs: { ...pcSigs },
                     rows: pcCurrentWeighMode === 'truck' ? pcCurrentTruckPigs.map(p => ({ ...p })) : pcCurrentRows.map(r => ({ ...r })),
-                    createdAt: id ? ((pcSlips.find(x => x.id === id) || {}).createdAt || Date.now()) : Date.now()
+                    createdAt: Date.now()
                 };
 
-                if (id) {
-                    const idx = pcSlips.findIndex(x => x.id === id);
-                    if (idx >= 0) pcSlips[idx] = rec;
-                    showToast('Đã cập nhật phiếu cân heo');
-                } else {
-                    pcSlips.unshift(rec);
-                    showToast('Đã lưu phiếu cân mới');
-                }
+                pcSlips.unshift(rec);
                 pcSaveSlips();
                 pcRenderSlipList();
                 pcResetSlipForm();
                 pcSwitchSubView('list');
+                openLockedFileInReport(`pc:${rec.id}`, 'Đã lưu & khóa phiếu cân mới');
             });
 
             const pcModal = document.getElementById('pc-confirm-modal');
@@ -8585,6 +8470,18 @@
             renderReport();
         }
 
+        window.openLockedFileInReport = function(key, toastMsg = '') {
+            reportFilterType = 'all';
+            reportSearchQuery = '';
+            const searchEl = document.getElementById('report-search-input');
+            if (searchEl) searchEl.value = '';
+            document.querySelectorAll('[data-rep-filter]').forEach(b => b.classList.toggle('active', b.dataset.repFilter === 'all'));
+            document.querySelectorAll('[data-rep-kpi]').forEach(k => k.classList.toggle('kpi-active', k.dataset.repKpi === 'all'));
+            reportSelectedKey = key;
+            switchTab('report');
+            if (toastMsg) showToast(toastMsg);
+        };
+
         function renderReport() {
             const all = getAllCombinedReportFiles();
             const cEval = evaluations.length, cLm = lmRecords.length, cCg = cgRecords.length, cPc = pcSlips.length;
@@ -8621,6 +8518,7 @@
                 selEl.value = reportSelectedKey;
             }
 
+            // Chỉ hiển thị 4 thao tác: Xem, Excel, PDF, Xóa (không có nút Sửa vì file đã khóa)
             listEl.innerHTML = filtered.map(it => `
                 <article class="report-file-card ${it.cardClass} ${it.key === reportSelectedKey ? 'selected-file' : ''}">
                     <div class="report-file-top">
@@ -8631,10 +8529,10 @@
                         <span class="report-info-chip">📅 ${formatDisplayDate(it.date)}</span>
                         <span class="report-info-chip chip-accent">${escapeHTML(it.chip1)}</span>
                         <span class="report-info-chip">${escapeHTML(it.chip2)}</span>
+                        <span class="report-info-chip chip-locked">🔒 Đã khóa</span>
                     </div>
                     <div class="report-file-actions">
                         <button type="button" class="action-btn" onclick="reportSelectFile('${escapeHTML(it.key)}')">Xem</button>
-                        <button type="button" class="action-btn edit" onclick="reportEditFile('${escapeHTML(it.key)}')">Sửa</button>
                         <button type="button" class="action-btn export-quick" onclick="reportExportFile('${escapeHTML(it.key)}', 'xlsx')">Excel</button>
                         <button type="button" class="action-btn export-pdf" onclick="reportExportFile('${escapeHTML(it.key)}', 'pdf')">PDF</button>
                         <button type="button" class="action-btn delete" onclick="reportDeleteFile('${escapeHTML(it.key)}')" aria-label="Xóa">✕</button>
@@ -8659,7 +8557,7 @@
             const badgeEl = document.getElementById('preview-badge');
 
             document.getElementById('preview-doc-title').textContent = fileObj.title;
-            document.getElementById('preview-doc-sub').textContent = `${fileObj.tag} • Ngày ${formatDisplayDate(fileObj.date)}`;
+            document.getElementById('preview-doc-sub').textContent = `${fileObj.tag} • Ngày ${formatDisplayDate(fileObj.date)} • 🔒 Đã khóa chỉnh sửa`;
             badgeEl.className = `report-type-tag ${fileObj.tagClass}`;
             badgeEl.textContent = fileObj.tag;
 
@@ -8726,11 +8624,7 @@
         };
 
         window.reportEditFile = function(key) {
-            const [type, id] = key.split(':');
-            if (type === 'eval') editEval(id);
-            else if (type === 'lm') { lmOpenRecord(id); switchTab('laymau'); }
-            else if (type === 'cg') { cgOpenRecord(id); switchTab('chuyengiong'); }
-            else if (type === 'pc') { pcEditSlip(id); switchTab('phieucan'); }
+            showToast('File đã lưu và khóa, không thể chỉnh sửa', 'error');
         };
 
         window.reportExportFile = function(key, fmt) {
@@ -8922,36 +8816,20 @@
             });
             const sc = computeEvaluationScore(answers);
 
-            let savedRecord = null;
-            if (id) {
-                const idx = evaluations.findIndex(item => item.id === id);
-                if (idx !== -1) {
-                    evaluations[idx] = {
-                        ...evaluations[idx],
-                        farmName, address, date, barnWorkers, pigSource, evaluator,
-                        proposal, notes, engineerOpinion, answers,
-                        sigEngineer: evalSigEngineer, sigEvaluator: evalSigEvaluator,
-                        totalScore: sc.score, synced: false
-                    };
-                    savedRecord = evaluations[idx];
-                    showToast(`Đã cập nhật phiếu (${fmtPts(sc.score)}/100đ)`);
-                }
-            } else {
-                savedRecord = {
-                    id: 'eval-' + Date.now(),
-                    farmName, address, date, barnWorkers, pigSource, evaluator,
-                    proposal, notes, engineerOpinion, answers,
-                    sigEngineer: evalSigEngineer, sigEvaluator: evalSigEvaluator,
-                    totalScore: sc.score, synced: false, createdAt: Date.now()
-                };
-                evaluations.unshift(savedRecord);
-                showToast(`Đã lưu phiếu (${fmtPts(sc.score)}/100đ)`);
-            }
+            const savedRecord = {
+                id: 'eval-' + Date.now(),
+                locked: true,
+                farmName, address, date, barnWorkers, pigSource, evaluator,
+                proposal, notes, engineerOpinion, answers,
+                sigEngineer: evalSigEngineer, sigEvaluator: evalSigEvaluator,
+                totalScore: sc.score, synced: false, createdAt: Date.now()
+            };
+            evaluations.unshift(savedRecord);
 
             saveData();
             updateHomeMenuCounts();
             resetForm();
-            switchTab('report');
+            openLockedFileInReport(`eval:${savedRecord.id}`, `Đã lưu & khóa phiếu (${fmtPts(sc.score)}/100đ)`);
 
             if (savedRecord && getSyncUrl()) {
                 const ok = await pushActionToCloud({ action: 'save', record: savedRecord });
