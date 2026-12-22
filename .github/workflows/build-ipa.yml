@@ -1,4 +1,4 @@
-name: Build iOS IPA - BAO CAO CHON GIONG
+name: Build iOS IPA v0.0.2 - BAO CAO CHON GIONG
 
 on:
   push:
@@ -46,7 +46,7 @@ jobs:
           }
           EOF
 
-      - name: 4. Tạo Icon hình con heo nền xanh lá & màn hình chờ Splash
+      - name: 4. Tạo Icon hình con heo nền xanh lá & Splash (chuẩn Apple iOS)
         run: |
           cat << 'EOF' > make-icons.js
           const sharp = require('sharp');
@@ -94,7 +94,7 @@ jobs:
           EOF
           node make-icons.js
 
-      - name: 5. Khởi tạo dự án iOS, gắn Icon & cấu hình quyền Info.plist
+      - name: 5. Khởi tạo iOS, gắn Icon, nâng v0.0.2 & cấu hình Info.plist
         env:
           LANG: en_US.UTF-8
         run: |
@@ -103,6 +103,9 @@ jobs:
           npx @capacitor/assets generate --ios
 
           PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.0.2" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 2" "$PLIST" || true
+
           /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Ứng dụng cần truy cập thư viện ảnh để tải ảnh chữ ký lên phiếu báo cáo.'" "$PLIST" || \
           /usr/libexec/PlistBuddy -c "Set :NSPhotoLibraryUsageDescription 'Ứng dụng cần truy cập thư viện ảnh để tải ảnh chữ ký lên phiếu báo cáo.'" "$PLIST"
 
@@ -113,7 +116,7 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :UIFileSharingEnabled true" "$PLIST"
 
           /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" "$PLIST" || \
-          /usr/libexec/PlistBuddy -c "Set :LSSupportsOpeningDocumentsInPlace true" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :LSSupportsOpeningDocumentsInPlace bool true"
 
       - name: 6. Biên dịch & đóng gói file .IPA (Unsigned)
         run: |
@@ -142,11 +145,11 @@ jobs:
 
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -r BAO-CAO-CHON-GIONG.ipa Payload
+          zip -r BAO-CAO-CHON-GIONG-v0.0.2.ipa Payload
 
-      - name: 7. Xuất file IPA để tải về
+      - name: 7. Xuất file IPA v0.0.2 để tải về
         uses: actions/upload-artifact@v4
         with:
-          name: BAO-CAO-CHON-GIONG-IPA
-          path: ios/App/BAO-CAO-CHON-GIONG.ipa
+          name: BAO-CAO-CHON-GIONG-v0.0.2-IPA
+          path: ios/App/BAO-CAO-CHON-GIONG-v0.0.2.ipa
           retention-days: 30
