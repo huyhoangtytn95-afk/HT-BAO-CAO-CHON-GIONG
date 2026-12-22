@@ -10,6 +10,7 @@ workflows:
     scripts:
       - name: 1. Chuẩn bị thư mục web & cài Capacitor iOS
         script: |
+          set -e
           mkdir -p www assets
           if [ ! -f index.html ]; then
             echo "LỖI: Không tìm thấy file index.html ở thư mục gốc!"
@@ -38,6 +39,7 @@ workflows:
 
       - name: 2. Tạo Icon hình con heo nền xanh lá & Splash
         script: |
+          set -e
           cat << 'EOF' > make-icons.js
           const sharp = require('sharp');
 
@@ -54,6 +56,7 @@ workflows:
                 <circle cx="105" cy="124" r="4.5" fill="#ffffff" stroke="none"/>
               </g>
             `;
+
             const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" fill="#15803d"/>${pigPaths}</svg>`;
 
             await sharp(Buffer.from(fullSvg))
@@ -83,12 +86,19 @@ workflows:
           EOF
           node make-icons.js
 
-      - name: 3. Khởi tạo iOS, gắn Icon, nâng v0.0.2 & cấu hình Info.plist
+      - name: 3. Khởi tạo iOS, gắn Icon, nâng v0.0.2 & cấu hình iOS 15.0
         script: |
+          set -e
           export LANG=en_US.UTF-8
           npx cap add ios
           npx cap sync ios
           npx @capacitor/assets generate --ios
+
+          # Nâng chuẩn iOS tối thiểu lên 15.0 cho cả Podfile, App và toàn bộ Pods
+          sed -i '' "s/platform :ios, '13.0'/platform :ios, '15.0'/g" ios/App/Podfile || true
+          (cd ios/App && pod install)
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9."]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' ios/App/App.xcodeproj/project.pbxproj
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9."]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' ios/App/Pods/Pods.xcodeproj/project.pbxproj
 
           PLIST="ios/App/App/Info.plist"
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.0.2" "$PLIST" || true
@@ -108,6 +118,7 @@ workflows:
 
       - name: 4. Biên dịch & đóng gói file .IPA (Unsigned)
         script: |
+          set -e
           cd ios/App
           if [ -d "App.xcworkspace" ]; then
             xcodebuild -workspace App.xcworkspace \
@@ -115,6 +126,7 @@ workflows:
               -configuration Release \
               -sdk iphoneos \
               -derivedDataPath build \
+              IPHONEOS_DEPLOYMENT_TARGET=15.0 \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGNING_IDENTITY="" \
@@ -125,6 +137,7 @@ workflows:
               -configuration Release \
               -sdk iphoneos \
               -derivedDataPath build \
+              IPHONEOS_DEPLOYMENT_TARGET=15.0 \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGNING_IDENTITY="" \
@@ -134,5 +147,6 @@ workflows:
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/App.app Payload/
           zip -r BAO-CAO-CHON-GIONG-v0.0.2.ipa Payload
+          ls -lh BAO-CAO-CHON-GIONG-v0.0.2.ipa
     artifacts:
       - ios/App/BAO-CAO-CHON-GIONG-v0.0.2.ipa
