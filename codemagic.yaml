@@ -1,0 +1,138 @@
+workflows:
+  ios-ipa-v002:
+    name: Build iOS IPA v0.0.2 - BAO CAO CHON GIONG
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: 1. Chuẩn bị thư mục web & cài Capacitor iOS
+        script: |
+          mkdir -p www assets
+          if [ ! -f index.html ]; then
+            echo "LỖI: Không tìm thấy file index.html ở thư mục gốc!"
+            exit 1
+          fi
+          cp index.html www/index.html
+
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6 @capacitor/app@6
+          npm install -D @capacitor/assets sharp
+
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.cp.baocaochongiong",
+            "appName": "BAO CAO CHON GIONG",
+            "webDir": "www",
+            "ios": {
+              "contentInset": "automatic",
+              "allowsLinkPreview": false
+            },
+            "server": {
+              "iosScheme": "capacitor"
+            }
+          }
+          EOF
+
+      - name: 2. Tạo Icon hình con heo nền xanh lá & Splash
+        script: |
+          cat << 'EOF' > make-icons.js
+          const sharp = require('sharp');
+
+          async function run() {
+            const pigPaths = `
+              <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M60 60L38 40c-5-4-12 0-10 7l10 32"/>
+                <path d="M132 60l22-20c5-4 12 0 10 7l-10 32"/>
+                <circle cx="96" cy="106" r="58"/>
+                <circle cx="74" cy="92" r="7" fill="#ffffff" stroke="none"/>
+                <circle cx="118" cy="92" r="7" fill="#ffffff" stroke="none"/>
+                <ellipse cx="96" cy="124" rx="26" ry="17"/>
+                <circle cx="87" cy="124" r="4.5" fill="#ffffff" stroke="none"/>
+                <circle cx="105" cy="124" r="4.5" fill="#ffffff" stroke="none"/>
+              </g>
+            `;
+            const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" fill="#15803d"/>${pigPaths}</svg>`;
+
+            await sharp(Buffer.from(fullSvg))
+              .resize(1024, 1024)
+              .flatten({ background: '#15803d' })
+              .png()
+              .toFile('assets/icon-only.png');
+
+            const splashPig = await sharp(Buffer.from(fullSvg))
+              .resize(560, 560)
+              .png()
+              .toBuffer();
+
+            await sharp({
+              create: { width: 2732, height: 2732, channels: 4, background: '#14532d' }
+            })
+              .composite([{ input: splashPig, gravity: 'center' }])
+              .flatten({ background: '#14532d' })
+              .png()
+              .toFile('assets/splash.png');
+          }
+
+          run().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+          node make-icons.js
+
+      - name: 3. Khởi tạo iOS, gắn Icon, nâng v0.0.2 & cấu hình Info.plist
+        script: |
+          export LANG=en_US.UTF-8
+          npx cap add ios
+          npx cap sync ios
+          npx @capacitor/assets generate --ios
+
+          PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.0.2" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 2" "$PLIST" || true
+
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Ứng dụng cần truy cập thư viện ảnh để tải ảnh chữ ký lên phiếu báo cáo.'" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :NSPhotoLibraryUsageDescription 'Ứng dụng cần truy cập thư viện ảnh để tải ảnh chữ ký lên phiếu báo cáo.'" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Ứng dụng cần quyền camera để chụp ảnh chữ ký.'" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :NSCameraUsageDescription 'Ứng dụng cần quyền camera để chụp ảnh chữ ký.'" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :UIFileSharingEnabled true" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :LSSupportsOpeningDocumentsInPlace bool true"
+
+      - name: 4. Biên dịch & đóng gói file .IPA (Unsigned)
+        script: |
+          cd ios/App
+          if [ -d "App.xcworkspace" ]; then
+            xcodebuild -workspace App.xcworkspace \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGNING_IDENTITY="" \
+              build
+          else
+            xcodebuild -project App.xcodeproj \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGNING_IDENTITY="" \
+              build
+          fi
+
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r BAO-CAO-CHON-GIONG-v0.0.2.ipa Payload
+    artifacts:
+      - ios/App/BAO-CAO-CHON-GIONG-v0.0.2.ipa
