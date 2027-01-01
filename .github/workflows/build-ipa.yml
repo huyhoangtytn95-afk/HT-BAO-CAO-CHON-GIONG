@@ -114,6 +114,9 @@ jobs:
           npx @capacitor/assets generate --ios
 
           PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName BCHBGiong" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string BCHBGiong" "$PLIST"
+
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.0.3" "$PLIST" || \
           /usr/libexec/PlistBuddy -c "Add :CFBundleShortVersionString string 0.0.3" "$PLIST"
 
@@ -132,16 +135,17 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" "$PLIST" || \
           /usr/libexec/PlistBuddy -c "Set :LSSupportsOpeningDocumentsInPlace bool true"
 
-      - name: 7. Biên dịch & đóng gói file .IPA (Unsigned - arm64 cho iPhone)
+      - name: 7. Biên dịch Archive & đóng gói file .IPA chuẩn (ESign / Sideloadly / AltStore)
         run: |
           cd ios/App
           if [ -d "App.xcworkspace" ]; then
-            xcodebuild -workspace App.xcworkspace \
+            xcodebuild archive \
+              -workspace App.xcworkspace \
               -scheme App \
               -configuration Release \
               -sdk iphoneos \
               -destination 'generic/platform=iOS' \
-              -derivedDataPath build \
+              -archivePath build/App.xcarchive \
               ARCHS=arm64 \
               ONLY_ACTIVE_ARCH=NO \
               MARKETING_VERSION=0.0.3 \
@@ -149,14 +153,16 @@ jobs:
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGNING_IDENTITY="" \
-              build
+              AD_HOC_CODE_SIGNING_ALLOWED=NO \
+              ENABLE_BITCODE=NO
           else
-            xcodebuild -project App.xcodeproj \
+            xcodebuild archive \
+              -project App.xcodeproj \
               -scheme App \
               -configuration Release \
               -sdk iphoneos \
               -destination 'generic/platform=iOS' \
-              -derivedDataPath build \
+              -archivePath build/App.xcarchive \
               ARCHS=arm64 \
               ONLY_ACTIVE_ARCH=NO \
               MARKETING_VERSION=0.0.3 \
@@ -164,12 +170,33 @@ jobs:
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGNING_IDENTITY="" \
-              build
+              AD_HOC_CODE_SIGNING_ALLOWED=NO \
+              ENABLE_BITCODE=NO
           fi
 
+          APP_PATH="build/App.xcarchive/Products/Applications/App.app"
+          if [ ! -d "$APP_PATH" ]; then
+            APP_PATH=$(find build/App.xcarchive -name "*.app" -type d | head -n 1)
+          fi
+          if [ ! -d "$APP_PATH" ]; then
+            echo "LỖI: Không tìm thấy App.app sau khi archive!"
+            exit 1
+          fi
+
+          rm -rf Payload ../../BCHBGiong-v0.0.3.ipa
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -r ../../BCHBGiong-v0.0.3.ipa Payload
+          cp -a "$APP_PATH" Payload/App.app
+
+          # Dọn sạch chữ ký thừa & file rác để ESign / Sideloadly ký lại mượt mà
+          find Payload/App.app -name "_CodeSignature" -type d -exec rm -rf {} +
+          find Payload/App.app -name "embedded.mobileprovision" -type f -delete
+          find Payload/App.app -name ".DS_Store" -type f -delete
+          EXEC_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" Payload/App.app/Info.plist 2>/dev/null || echo "App")
+          chmod +x "Payload/App.app/$EXEC_NAME"
+
+          # Đóng gói IPA chuẩn Apple bằng ditto (giữ nguyên symlink & quyền thực thi)
+          ditto -c -k --sequesterRsrc --keepParent Payload ../../BCHBGiong-v0.0.3.ipa
+          ls -lh ../../BCHBGiong-v0.0.3.ipa
 
       - name: 8. Xuất file IPA để tải về
         uses: actions/upload-artifact@v4
