@@ -1,4 +1,4 @@
-name: Build iOS IPA v0.0.2 - BAO CAO CHON GIONG
+name: Build iOS IPA - BCHBGiong v0.0.3 (macOS 15 Intel)
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
 
 jobs:
   build-ipa:
+    # Chạy trên máy chủ GitHub Actions macOS 15 Intel (x86_64)
     runs-on: macos-15-intel
 
     steps:
@@ -18,7 +19,17 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 3. Chuẩn bị thư mục web & cài Capacitor iOS
+      - name: 3. Kiểm tra môi trường macOS 15 Intel, Xcode & CocoaPods
+        run: |
+          uname -m
+          sw_vers
+          xcodebuild -version
+          if ! command -v pod >/dev/null 2>&1; then
+            brew install cocoapods
+          fi
+          pod --version
+
+      - name: 4. Chuẩn bị thư mục web & cài Capacitor iOS
         run: |
           mkdir -p www assets
           if [ ! -f index.html ]; then
@@ -34,7 +45,7 @@ jobs:
           cat << 'EOF' > capacitor.config.json
           {
             "appId": "com.cp.baocaochongiong",
-            "appName": "BAO CAO CHON GIONG",
+            "appName": "BCHBGiong",
             "webDir": "www",
             "ios": {
               "contentInset": "automatic",
@@ -46,7 +57,7 @@ jobs:
           }
           EOF
 
-      - name: 4. Tạo Icon hình con heo nền xanh lá & Splash (chuẩn Apple iOS)
+      - name: 5. Tạo Icon hình con heo nền xanh lá & Splash Screen
         run: |
           cat << 'EOF' > make-icons.js
           const sharp = require('sharp');
@@ -94,7 +105,7 @@ jobs:
           EOF
           node make-icons.js
 
-      - name: 5. Khởi tạo iOS, gắn Icon, nâng v0.0.2 & cấu hình Info.plist
+      - name: 6. Khởi tạo dự án iOS, gắn Icon & cấu hình quyền Info.plist
         env:
           LANG: en_US.UTF-8
         run: |
@@ -103,8 +114,11 @@ jobs:
           npx @capacitor/assets generate --ios
 
           PLIST="ios/App/App/Info.plist"
-          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.0.2" "$PLIST" || true
-          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 2" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.0.3" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Add :CFBundleShortVersionString string 0.0.3" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 3" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string 3" "$PLIST"
 
           /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Ứng dụng cần truy cập thư viện ảnh để tải ảnh chữ ký lên phiếu báo cáo.'" "$PLIST" || \
           /usr/libexec/PlistBuddy -c "Set :NSPhotoLibraryUsageDescription 'Ứng dụng cần truy cập thư viện ảnh để tải ảnh chữ ký lên phiếu báo cáo.'" "$PLIST"
@@ -118,7 +132,7 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" "$PLIST" || \
           /usr/libexec/PlistBuddy -c "Set :LSSupportsOpeningDocumentsInPlace bool true"
 
-      - name: 6. Biên dịch & đóng gói file .IPA (Unsigned)
+      - name: 7. Biên dịch & đóng gói file .IPA (Unsigned - arm64 cho iPhone)
         run: |
           cd ios/App
           if [ -d "App.xcworkspace" ]; then
@@ -126,7 +140,12 @@ jobs:
               -scheme App \
               -configuration Release \
               -sdk iphoneos \
+              -destination 'generic/platform=iOS' \
               -derivedDataPath build \
+              ARCHS=arm64 \
+              ONLY_ACTIVE_ARCH=NO \
+              MARKETING_VERSION=0.0.3 \
+              CURRENT_PROJECT_VERSION=3 \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGNING_IDENTITY="" \
@@ -136,7 +155,12 @@ jobs:
               -scheme App \
               -configuration Release \
               -sdk iphoneos \
+              -destination 'generic/platform=iOS' \
               -derivedDataPath build \
+              ARCHS=arm64 \
+              ONLY_ACTIVE_ARCH=NO \
+              MARKETING_VERSION=0.0.3 \
+              CURRENT_PROJECT_VERSION=3 \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGNING_IDENTITY="" \
@@ -145,11 +169,11 @@ jobs:
 
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -r BAO-CAO-CHON-GIONG-v0.0.2.ipa Payload
+          zip -r ../../BCHBGiong-v0.0.3.ipa Payload
 
-      - name: 7. Xuất file IPA v0.0.2 để tải về
+      - name: 8. Xuất file IPA để tải về
         uses: actions/upload-artifact@v4
         with:
-          name: BAO-CAO-CHON-GIONG-v0.0.2-IPA
-          path: ios/App/BAO-CAO-CHON-GIONG-v0.0.2.ipa
+          name: BCHBGiong-v0.0.3-IPA
+          path: BCHBGiong-v0.0.3.ipa
           retention-days: 30
