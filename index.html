@@ -2,11 +2,12 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="BCHBGiong">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
     <meta name="theme-color" content="#14532d">
     <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%2315803d'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 60L38 40c-5-4-12 0-10 7l10 32'/%3E%3Cpath d='M132 60l22-20c5-4 12 0 10 7l-10 32'/%3E%3Ccircle cx='96' cy='106' r='58'/%3E%3Ccircle cx='74' cy='92' r='7' fill='%23ffffff' stroke='none'/%3E%3Ccircle cx='118' cy='92' r='7' fill='%23ffffff' stroke='none'/%3E%3Cellipse cx='96' cy='124' rx='26' ry='17'/%3E%3Ccircle cx='87' cy='124' r='4.5' fill='%23ffffff' stroke='none'/%3E%3Ccircle cx='105' cy='124' r='4.5' fill='%23ffffff' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
     <title>BÁO CÁO CHỌN GIỐNG</title>
@@ -52,6 +53,19 @@
             --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
             --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
             --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+
+            /* Vùng an toàn cho màn hình iPhone X trở lên (Tai thỏ, Dynamic Island, thanh Home) */
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
+            --header-total-h: calc(64px + var(--safe-top));
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            background-color: var(--primary-deep);
         }
 
         * {
@@ -66,9 +80,11 @@
             background-color: var(--bg-outer);
             color: var(--text-main);
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             justify-content: center;
             line-height: 1.5;
+            overscroll-behavior-y: none;
         }
 
         /* Đồng bộ font chữ cho tất cả nút bấm và ô nhập liệu trên mọi Tab */
@@ -79,11 +95,18 @@
             font-family: inherit;
         }
 
+        button,
+        label,
+        summary {
+            touch-action: manipulation;
+        }
+
         /* Khung ứng dụng Mobile-first */
         .app-shell {
             width: 100%;
             max-width: 500px;
             min-height: 100vh;
+            min-height: 100dvh;
             background-color: var(--bg-app);
             position: relative;
             display: flex;
@@ -93,7 +116,7 @@
         }
 
         /* ==========================================
-           HEADER CỐ ĐỊNH
+           HEADER CỐ ĐỊNH (TRÀN VIỀN TAI THỎ / DYNAMIC ISLAND)
            ========================================== */
         .app-header {
             position: fixed;
@@ -105,11 +128,11 @@
             z-index: 40;
             background: linear-gradient(135deg, var(--primary-deep), var(--primary));
             color: #ffffff;
-            padding: 14px 16px;
+            padding: calc(12px + var(--safe-top)) calc(14px + var(--safe-right)) 12px calc(14px + var(--safe-left));
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             box-shadow: 0 2px 10px rgba(20, 83, 45, 0.25);
         }
 
@@ -235,7 +258,7 @@
            ========================================== */
         .app-main {
             flex: 1;
-            padding: 78px 14px 48px 14px;
+            padding: calc(var(--header-total-h) + 12px) calc(14px + var(--safe-right)) calc(54px + var(--safe-bottom)) calc(14px + var(--safe-left));
         }
 
         .tab-panel {
@@ -657,7 +680,7 @@
         /* Thanh tiến độ & Điểm trực tiếp 32 tiêu chí (STICKY) */
         .progress-sticky {
             position: sticky;
-            top: 66px;
+            top: calc(var(--header-total-h) + 4px);
             z-index: 20;
             background-color: #ffffff;
             border: 1.5px solid var(--primary-border);
@@ -1559,12 +1582,13 @@
             position: fixed;
             inset: 0;
             background-color: rgba(15, 23, 42, 0.5);
+            -webkit-backdrop-filter: blur(2px);
             backdrop-filter: blur(2px);
             z-index: 50;
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left));
         }
 
         .modal-backdrop.open {
@@ -1613,7 +1637,7 @@
 
         .toast-container {
             position: fixed;
-            top: 16px;
+            top: calc(12px + var(--safe-top));
             left: 50%;
             transform: translateX(-50%);
             z-index: 60;
@@ -2302,7 +2326,7 @@
 
         .pc-live-bar-sticky {
             position: sticky;
-            top: 66px;
+            top: calc(var(--header-total-h) + 4px);
             z-index: 22;
             background: linear-gradient(135deg, #0f172a, #1e293b);
             color: #ffffff;
@@ -2998,13 +3022,13 @@
             transform: translateX(-50%);
             width: 100%;
             max-width: 500px;
-            padding: 7px 12px 8px 12px;
+            padding: 6px calc(12px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(12px + var(--safe-left));
             text-align: center;
             font-size: 10.5px;
             font-weight: 600;
             letter-spacing: 0.02em;
             color: rgba(15, 23, 42, 0.42);
-            background: linear-gradient(to top, rgba(241, 245, 249, 0.95) 65%, rgba(241, 245, 249, 0));
+            background: linear-gradient(to top, rgba(241, 245, 249, 0.96) 72%, rgba(241, 245, 249, 0));
             pointer-events: none;
             user-select: none;
             z-index: 28;
@@ -3382,6 +3406,129 @@
         .nh-grid-2.single-barn .nh-val-input {
             font-size: 12.5px;
             height: 24px;
+        }
+
+        /* ==========================================
+           TỐI ƯU RIÊNG CHO MÀN HÌNH IPHONE X TRỞ LÊN
+           (iPhone X/XS/11/12/13/14/15/16 & iOS Safari/WKWebView)
+           ========================================== */
+        .filter-row,
+        .pc-weigh-table-wrap,
+        .preview-scroll {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .cg-sig-canvas {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        /* Chuẩn hóa ô nhập liệu & ô ngày trên iOS (chống tràn ngang & chống tự phóng to màn hình) */
+        input[type="date"].form-control {
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 44px;
+            line-height: 1.25;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .form-row-2 > div,
+        .cg-grid-2 > div {
+            min-width: 0;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                background-color: var(--bg-app);
+            }
+
+            .app-shell {
+                box-shadow: none;
+            }
+
+            /* Cỡ chữ >= 16px cho ô nhập chính để iOS Safari/WKWebView không tự zoom màn hình */
+            .form-control,
+            .search-input {
+                font-size: 16px;
+                min-height: 44px;
+            }
+
+            textarea.form-control {
+                min-height: 92px;
+            }
+
+            .btn {
+                min-height: 46px;
+            }
+
+            .action-btn {
+                min-height: 36px;
+            }
+        }
+
+        /* Tối ưu riêng màn hình rộng 375px–393px (iPhone X, XS, 11 Pro, 12/13 mini, 14/15/16 bản thường) */
+        @media (max-width: 393px) {
+            .app-header {
+                padding: calc(10px + var(--safe-top)) calc(11px + var(--safe-right)) 10px calc(11px + var(--safe-left));
+                gap: 6px;
+            }
+
+            .header-logo {
+                width: 32px;
+                height: 32px;
+            }
+
+            .header-title {
+                font-size: 13px;
+            }
+
+            .header-sub {
+                font-size: 10px;
+            }
+
+            .offline-badge {
+                padding: 4px 8px;
+                font-size: 10.5px;
+            }
+
+            .app-main {
+                padding: calc(var(--header-total-h) + 10px) calc(10px + var(--safe-right)) calc(52px + var(--safe-bottom)) calc(10px + var(--safe-left));
+            }
+
+            .home-menu-grid {
+                gap: 8px;
+            }
+
+            .home-menu-card {
+                padding: 11px 10px;
+            }
+
+            .home-menu-title {
+                font-size: 13px;
+            }
+
+            .report-kpi-grid {
+                gap: 6px;
+            }
+
+            .report-kpi-num {
+                font-size: 16px;
+            }
+
+            .report-kpi-lbl {
+                font-size: 10px;
+            }
+
+            .nh-meta-lbl {
+                width: 44px;
+                font-size: 10px;
+            }
+
+            .nh-meta-input {
+                font-size: 10px;
+            }
         }
     </style>
 </head>
@@ -9363,6 +9510,63 @@
         }
 
         // ==========================================
+        // TỐI ƯU HIỂN THỊ CHO MÀN HÌNH IPHONE X TRỞ LÊN
+        // ==========================================
+        function initIosScreenOptimization() {
+            // 1. Tự động đo chính xác chiều cao Header (bao gồm Tai thỏ / Dynamic Island)
+            //    để thanh tiến độ sticky & nội dung không bao giờ bị che khuất
+            function syncHeaderHeightVar() {
+                try {
+                    const header = document.querySelector('.app-header');
+                    if (!header) return;
+                    const h = Math.ceil(header.getBoundingClientRect().height);
+                    if (h > 40) {
+                        document.documentElement.style.setProperty('--header-total-h', `${h}px`);
+                    }
+                } catch (_e) {}
+            }
+
+            syncHeaderHeightVar();
+            window.addEventListener('resize', syncHeaderHeightVar);
+            window.addEventListener('orientationchange', () => setTimeout(syncHeaderHeightVar, 180));
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', syncHeaderHeightVar);
+            }
+
+            // 2. Tạo ảnh PNG apple-touch-icon (180x180) từ icon con heo SVG cho iPhone Add to Home Screen
+            try {
+                const iconEl = document.getElementById('app-favicon');
+                const svgHref = iconEl ? iconEl.getAttribute('href') : '';
+                if (svgHref && !document.querySelector('link[rel="apple-touch-icon"]')) {
+                    const img = new Image();
+                    img.onload = () => {
+                        try {
+                            const cv = document.createElement('canvas');
+                            cv.width = 180;
+                            cv.height = 180;
+                            const ctx = cv.getContext('2d');
+                            if (!ctx) return;
+                            ctx.fillStyle = '#15803d';
+                            ctx.fillRect(0, 0, 180, 180);
+                            ctx.drawImage(img, 0, 0, 180, 180);
+                            const link = document.createElement('link');
+                            link.rel = 'apple-touch-icon';
+                            link.sizes = '180x180';
+                            link.href = cv.toDataURL('image/png');
+                            document.head.appendChild(link);
+                        } catch (_err) {}
+                    };
+                    img.src = svgHref;
+                }
+            } catch (_e) {}
+
+            // 3. Ngăn thao tác chụm tay zoom ngoài ý muốn trên iOS Safari / WKWebView
+            document.addEventListener('gesturestart', (e) => {
+                e.preventDefault();
+            }, { passive: false });
+        }
+
+        // ==========================================
         // GẮN SỰ KIỆN CHUNG & KHỞI CHẠY ỨNG DỤNG
         // ==========================================
         document.querySelectorAll('[data-go-tab]').forEach(btn => {
@@ -9829,6 +10033,7 @@
         updateSyncUI('online');
         if (typeof initAndroidPwaSupport === 'function') initAndroidPwaSupport();
         initAndroidBackButtonSupport();
+        initIosScreenOptimization();
         if (getSyncUrl() && getSyncProvider(getSyncUrl()) === 'google') {
             syncFromCloud(true);
         }
