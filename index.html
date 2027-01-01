@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Báo Cáo Chọn Giống">
+    <meta name="apple-mobile-web-app-title" content="BCHBGiong">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#14532d">
     <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%2315803d'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 60L38 40c-5-4-12 0-10 7l10 32'/%3E%3Cpath d='M132 60l22-20c5-4 12 0 10 7l-10 32'/%3E%3Ccircle cx='96' cy='106' r='58'/%3E%3Ccircle cx='74' cy='92' r='7' fill='%23ffffff' stroke='none'/%3E%3Ccircle cx='118' cy='92' r='7' fill='%23ffffff' stroke='none'/%3E%3Cellipse cx='96' cy='124' rx='26' ry='17'/%3E%3Ccircle cx='87' cy='124' r='4.5' fill='%23ffffff' stroke='none'/%3E%3Ccircle cx='105' cy='124' r='4.5' fill='%23ffffff' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
-    <title>HỆ THỐNG BÁO CÁO CHỌN GIỐNG — Nguyễn Huy Hoàng</title>
+    <title>BÁO CÁO CHỌN GIỐNG</title>
     <style>
         /* ==========================================
            BIẾN MÀU & THIẾT LẬP CƠ BẢN (100% CSS THUẦN)
@@ -69,6 +69,14 @@
             display: flex;
             justify-content: center;
             line-height: 1.5;
+        }
+
+        /* Đồng bộ font chữ cho tất cả nút bấm và ô nhập liệu trên mọi Tab */
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
         }
 
         /* Khung ứng dụng Mobile-first */
@@ -1465,6 +1473,40 @@
             box-shadow: 0 1px 4px rgba(21, 128, 61, 0.28);
         }
 
+        .tc-link-row {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tc-link-btn {
+            width: 100%;
+            border: 1.5px solid var(--blue-border);
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            border-radius: 11px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .tc-link-btn:active {
+            transform: scale(0.98);
+        }
+
+        .tc-link-btn.linked {
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+            border-color: var(--primary-deep);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
+        }
+
         .home-menu-badge {
             font-size: 11px;
             font-weight: 700;
@@ -2136,6 +2178,10 @@
         /* ==========================================
            TAB 7: PHIẾU CÂN HEO GIỐNG NỘI BỘ
            ========================================== */
+        #tab-phieucan {
+            font-family: inherit;
+        }
+
         .pc-slip-list {
             display: flex;
             flex-direction: column;
@@ -2164,14 +2210,14 @@
         }
 
         .pc-slip-title {
-            font-size: 14.5px;
-            font-weight: 800;
+            font-size: 15px;
+            font-weight: 700;
             color: var(--text-main);
-            line-height: 1.3;
+            line-height: 1.35;
         }
 
         .pc-slip-sub {
-            font-size: 12px;
+            font-size: 12.5px;
             color: var(--text-sub);
             margin-top: 2px;
         }
@@ -2182,7 +2228,7 @@
             color: #1e3a8a;
             border: 1px solid var(--blue-border);
             font-size: 11px;
-            font-weight: 800;
+            font-weight: 700;
             padding: 3px 8px;
             border-radius: 999px;
             white-space: nowrap;
@@ -2209,14 +2255,14 @@
         }
 
         .pc-kpi-mini-lbl {
-            font-size: 10px;
-            font-weight: 700;
+            font-size: 11px;
+            font-weight: 600;
             color: var(--text-muted);
         }
 
         .pc-kpi-mini-val {
             font-size: 14px;
-            font-weight: 800;
+            font-weight: 700;
             color: #1e3a8a;
             margin-top: 1px;
         }
@@ -2237,7 +2283,7 @@
 
         .pc-truck-badge {
             font-size: 11.5px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-sub);
             background-color: #f1f5f9;
             padding: 3px 8px;
@@ -2246,7 +2292,7 @@
 
         .pc-mode-chip {
             font-size: 11px;
-            font-weight: 800;
+            font-weight: 700;
             padding: 3px 7px;
             border-radius: 7px;
             background-color: var(--amber-soft);
@@ -2271,14 +2317,14 @@
         }
 
         .pc-live-stat-lbl {
-            font-size: 10px;
+            font-size: 10.5px;
             color: #cbd5e1;
             font-weight: 600;
         }
 
         .pc-live-stat-val {
             font-size: 14.5px;
-            font-weight: 800;
+            font-weight: 700;
             color: #ffffff;
             margin-top: 1px;
         }
@@ -2300,8 +2346,8 @@
         }
 
         .pc-sub-group-label {
-            font-size: 11.5px;
-            font-weight: 800;
+            font-size: 12px;
+            font-weight: 700;
             color: var(--blue-dark);
             text-transform: uppercase;
             margin-bottom: 7px;
@@ -2312,7 +2358,7 @@
             background-color: var(--blue-soft);
             color: #1e3a8a;
             font-size: 11.5px;
-            font-weight: 700;
+            font-weight: 600;
             padding: 4px 9px;
             border-radius: 8px;
             cursor: pointer;
@@ -2338,7 +2384,7 @@
             border-radius: 10px;
             padding: 10px 8px;
             font-size: 13px;
-            font-weight: 800;
+            font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -2381,8 +2427,8 @@
         }
 
         .pc-quick-title {
-            font-size: 14px;
-            font-weight: 800;
+            font-size: 14.5px;
+            font-weight: 700;
             color: #1e3a8a;
         }
 
@@ -2393,7 +2439,7 @@
             border-radius: 10px;
             padding: 4px 9px;
             font-size: 12.5px;
-            font-weight: 800;
+            font-weight: 700;
             white-space: nowrap;
         }
 
@@ -2413,8 +2459,8 @@
             border-radius: 11px;
             padding: 8px 10px;
             margin-bottom: 10px;
-            font-size: 12px;
-            font-weight: 700;
+            font-size: 12.5px;
+            font-weight: 600;
             flex-wrap: wrap;
         }
 
@@ -2424,7 +2470,7 @@
             border: 1.5px solid var(--blue);
             border-radius: 8px;
             font-size: 14px;
-            font-weight: 800;
+            font-weight: 700;
             text-align: center;
             color: #1e3a8a;
             background-color: #ffffff;
@@ -2435,7 +2481,7 @@
             border: none;
             color: var(--blue);
             font-size: 12.5px;
-            font-weight: 700;
+            font-weight: 600;
             cursor: pointer;
             padding: 4px 0;
             text-align: left;
@@ -2454,7 +2500,7 @@
         .pc-weigh-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 12px;
+            font-size: 12.5px;
         }
 
         .pc-weigh-table th,
@@ -2468,8 +2514,8 @@
         .pc-weigh-table thead th {
             background-color: var(--blue-soft);
             color: #1e3a8a;
-            font-weight: 800;
-            font-size: 11.5px;
+            font-weight: 700;
+            font-size: 12px;
             border-bottom: 1.5px solid var(--blue-border);
         }
 
@@ -2482,7 +2528,7 @@
         }
 
         .pc-net-col {
-            font-weight: 800;
+            font-weight: 700;
             color: var(--primary-dark);
             font-size: 13px;
         }
@@ -2493,8 +2539,8 @@
             color: var(--text-main);
             border-radius: 7px;
             padding: 4px 7px;
-            font-size: 11px;
-            font-weight: 700;
+            font-size: 11.5px;
+            font-weight: 600;
             cursor: pointer;
         }
 
@@ -2525,14 +2571,14 @@
         }
 
         .pc-truck-result-card .lbl {
-            font-size: 11px;
-            font-weight: 700;
+            font-size: 11.5px;
+            font-weight: 600;
             color: var(--text-muted);
         }
 
         .pc-truck-result-card .val {
             font-size: 17px;
-            font-weight: 900;
+            font-weight: 700;
             color: var(--primary-dark);
             margin-top: 2px;
         }
@@ -2564,14 +2610,14 @@
         }
 
         .pc-sum-lbl {
-            font-size: 11px;
-            font-weight: 700;
+            font-size: 11.5px;
+            font-weight: 600;
             color: var(--text-muted);
         }
 
         .pc-sum-val {
             font-size: 14.5px;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
         }
 
@@ -3034,6 +3080,309 @@
             background-color: var(--primary-soft);
             color: var(--primary-deep);
         }
+
+        /* ==========================================
+           TAB 8: ĐO NHIỆT ĐỘ HEO (2 CHUỒNG × 30 CON)
+           ========================================== */
+        .nh-top-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 9px 11px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 12px;
+        }
+
+        .nh-top-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--primary-deep);
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .nh-count-switch {
+            display: inline-flex;
+            background-color: #e2e8f0;
+            border-radius: 9px;
+            padding: 2px;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .nh-count-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-sub);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .nh-count-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 1px 4px rgba(21, 128, 61, 0.25);
+        }
+
+        .nh-grid-2 {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 6px;
+            width: 100%;
+        }
+
+        .nh-grid-2.single-barn {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .nh-barn-col {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .nh-barn-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 7px 5px;
+            box-shadow: var(--shadow-sm);
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .nh-barn-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            margin-bottom: 4px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nh-barn-head-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--primary-deep);
+            white-space: nowrap;
+        }
+
+        .nh-barn-head-stat {
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 1.5px 5px;
+            border-radius: 999px;
+            background-color: #f1f5f9;
+            color: var(--text-sub);
+            white-space: nowrap;
+        }
+
+        .nh-barn-head-stat.has-fever {
+            background-color: var(--danger-soft);
+            color: var(--danger-dark);
+        }
+
+        .nh-barn-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            margin-bottom: 2px;
+        }
+
+        .nh-barn-auto-btn,
+        .nh-barn-clear-btn {
+            border-radius: 7px;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 4px 2px;
+            cursor: pointer;
+            text-align: center;
+            white-space: nowrap;
+            transition: transform 0.1s;
+        }
+
+        .nh-barn-auto-btn {
+            border: 1px solid var(--primary-border);
+            background-color: var(--primary-soft);
+            color: var(--primary-deep);
+        }
+
+        .nh-barn-clear-btn {
+            border: 1px solid var(--danger-border);
+            background-color: #fff5f5;
+            color: var(--danger-dark);
+        }
+
+        .nh-barn-auto-btn:active,
+        .nh-barn-clear-btn:active {
+            transform: scale(0.96);
+        }
+
+        .nh-meta-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            margin-bottom: 5px;
+        }
+
+        .nh-meta-table td {
+            padding: 1px 1px;
+            vertical-align: middle;
+        }
+
+        .nh-meta-lbl {
+            width: 48px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+
+        .nh-meta-input {
+            width: 100%;
+            min-width: 0;
+            border: none;
+            border-bottom: 1px dotted #cbd5e1;
+            background: transparent;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #0f172a;
+            padding: 1px 2px;
+            outline: none;
+            border-radius: 0;
+        }
+
+        .nh-meta-input::placeholder {
+            font-style: italic;
+            font-weight: 400;
+            color: #94a3b8;
+            opacity: 0.8;
+            font-size: 10px;
+        }
+
+        .nh-meta-input:focus {
+            background-color: #fef9c3;
+            border-bottom-color: var(--primary);
+        }
+
+        .nh-temp-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            border: 1.2px solid #0f172a;
+            background-color: #ffffff;
+            text-align: center;
+        }
+
+        .nh-temp-table th {
+            border: 1px solid #0f172a;
+            padding: 3px 1px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #0f172a;
+            background-color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .nh-temp-table th:nth-child(1),
+        .nh-temp-table th:nth-child(3) {
+            width: 19%;
+        }
+
+        .nh-temp-table th:nth-child(2),
+        .nh-temp-table th:nth-child(4) {
+            width: 31%;
+        }
+
+        .nh-temp-table td {
+            border-left: 1px solid #0f172a;
+            border-right: 1px solid #0f172a;
+            border-bottom: 1px dotted #64748b;
+            padding: 0;
+            height: 21px;
+        }
+
+        .nh-temp-table tbody tr:last-child td {
+            border-bottom: 1px solid #0f172a;
+        }
+
+        .nh-stt-cell {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #334155;
+            background-color: #f8fafc;
+        }
+
+        .nh-val-input {
+            width: 100%;
+            min-width: 0;
+            height: 20px;
+            border: none;
+            outline: none;
+            background: transparent;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #0f172a;
+            padding: 0;
+            display: block;
+        }
+
+        .nh-val-input:focus {
+            background-color: #fef9c3;
+        }
+
+        .nh-val-input.fever {
+            background-color: var(--danger-soft);
+            color: var(--danger);
+            font-weight: 800;
+        }
+
+        /* Chế độ 1 chuồng rộng thoáng hơn */
+        .nh-grid-2.single-barn .nh-barn-card {
+            padding: 10px 10px;
+        }
+
+        .nh-grid-2.single-barn .nh-meta-lbl {
+            width: 62px;
+            font-size: 12px;
+        }
+
+        .nh-grid-2.single-barn .nh-meta-input {
+            font-size: 12px;
+            padding: 2px 4px;
+        }
+
+        .nh-grid-2.single-barn .nh-barn-auto-btn,
+        .nh-grid-2.single-barn .nh-barn-clear-btn {
+            font-size: 12px;
+            padding: 6px 8px;
+        }
+
+        .nh-grid-2.single-barn .nh-temp-table th {
+            font-size: 11.5px;
+            padding: 5px 2px;
+        }
+
+        .nh-grid-2.single-barn .nh-temp-table td {
+            height: 25px;
+        }
+
+        .nh-grid-2.single-barn .nh-stt-cell,
+        .nh-grid-2.single-barn .nh-val-input {
+            font-size: 12.5px;
+            height: 24px;
+        }
     </style>
 </head>
 <body>
@@ -3066,12 +3415,12 @@
                     </svg>
                 </div>
                 <div style="min-width: 0;">
-                    <h1 id="header-title" class="header-title">HỆ THỐNG BÁO CÁO CHỌN GIỐNG</h1>
+                    <h1 id="header-title" class="header-title">BÁO CÁO CHỌN GIỐNG</h1>
                     <p id="header-subtitle" class="header-sub">Di truyền giống heo CP miền bắc</p>
                 </div>
             </div>
             <div class="header-sync-group">
-                <span style="font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.32);color:#fff;white-space:nowrap;">v0.0.2</span>
+                <span style="font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.32);color:#fff;white-space:nowrap;">v0.0.3</span>
                 <button type="button" id="android-install-btn" class="offline-badge hidden" title="Cài đặt ứng dụng lên màn hình chính Android">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -3209,6 +3558,21 @@
                                 <div class="home-menu-desc">Tất cả phiếu từ các tab &amp; xuất Excel/PDF</div>
                             </div>
                         </button>
+
+                        <button type="button" class="home-menu-card full-span" data-go-tab="nhietdo">
+                            <div class="home-menu-left">
+                                <span class="home-menu-icon ic-red">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <div class="home-menu-title">Đo Nhiệt Độ Heo</div>
+                                    <div class="home-menu-desc">Bảng đo 2 chuồng × 30 con theo mẫu</div>
+                                </div>
+                            </div>
+                            <span class="home-menu-badge">2 × 30 con</span>
+                        </button>
                     </div>
                 </div>
             </section>
@@ -3228,7 +3592,7 @@
                                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                                     <polyline points="9 22 9 12 15 12 15 22"></polyline>
                                 </svg>
-                                Phần A: Thông tin chung
+                                Phần A: Thông tin chung trại hậu bị
                             </div>
                         </div>
 
@@ -3394,10 +3758,11 @@
                         <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">Hủy</button>
                         <button type="submit" id="submit-btn" class="btn btn-primary">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
                             </svg>
-                            🔒 Lưu &amp; Khóa phiếu
+                            Lưu phiếu đánh giá
                         </button>
                     </div>
                 </form>
@@ -3405,7 +3770,7 @@
 
             <!-- ================= TAB 3: TỔNG HỢP FILE & XEM NHANH PHIẾU DỌC ================= -->
             <section id="tab-report" class="tab-panel">
-                <!-- Thẻ tổng hợp tất cả phiếu (cân đối phía trên 4 ô KPI) -->
+                <!-- Thẻ tổng hợp tất cả phiếu -->
                 <button type="button" class="report-total-banner kpi-active" data-rep-kpi="all">
                     <div class="report-total-left">
                         <span class="report-total-icon">
@@ -3500,8 +3865,8 @@
                         <span class="report-type-tag tag-eval" id="preview-badge">Chuẩn A4</span>
                     </div>
 
-                    <div style="background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;margin-bottom:10px;">
-                        🔒 Phiếu đã khóa chỉnh sửa — Chỉ cho phép Xem, Xuất Excel, Xuất PDF hoặc Xóa
+                    <div id="preview-locked-banner" class="hidden" style="background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;margin-bottom:10px;">
+                        🔒 Phiếu cân đã khóa chỉnh sửa — Chỉ cho phép Xem, Xuất Excel, Xuất PDF hoặc Xóa
                     </div>
 
                     <div id="vertical-preview-meta"></div>
@@ -3556,7 +3921,7 @@
                         <span id="cg-editor-mode-label">Biên bản mới</span>
                     </div>
                     <div style="margin-top: 6px;">
-                        <button type="button" id="cg-save-btn" class="btn btn-primary" style="width: 100%; padding: 11px 10px; font-size: 13.5px;">🔒 Lưu &amp; Khóa biên bản</button>
+                        <button type="button" id="cg-save-btn" class="btn btn-primary" style="width: 100%; padding: 11px 10px; font-size: 13.5px;">Lưu biên bản</button>
                     </div>
                     <div class="cg-action-bar">
                         <button type="button" id="cg-export-xlsx-btn" class="btn btn-blue" style="padding: 10px 10px; font-size: 13px;">Xuất Excel (.xlsx)</button>
@@ -4100,7 +4465,7 @@
                         <span id="lm-editor-mode-label">Phiếu mới</span>
                     </div>
                     <div style="margin-top: 6px;">
-                        <button type="button" id="lm-save-btn" class="btn btn-primary" style="width: 100%; padding: 11px 10px; font-size: 13.5px;">🔒 Lưu &amp; Khóa phiếu</button>
+                        <button type="button" id="lm-save-btn" class="btn btn-primary" style="width: 100%; padding: 11px 10px; font-size: 13.5px;">Lưu phiếu</button>
                     </div>
                     <div class="cg-action-bar">
                         <button type="button" id="lm-export-xlsx-btn" class="btn btn-blue" style="padding: 10px 10px; font-size: 13px;">Xuất Excel (.xlsx)</button>
@@ -4952,6 +5317,24 @@
                     </form>
                 </div>
             </section>
+
+            <!-- ================= TAB 8: ĐO NHIỆT ĐỘ HEO (2 CHUỒNG × 30 CON) ================= -->
+            <section id="tab-nhietdo" class="tab-panel">
+                <div class="nh-top-card">
+                    <div class="nh-top-title">
+                        <span style="display:flex;align-items:center;gap:6px;">
+                            <span>🌡️</span>
+                            <span>Đo nhiệt độ heo</span>
+                        </span>
+                        <div class="nh-count-switch" role="group" aria-label="Số lượng chuồng đo">
+                            <button type="button" id="nh-mode-1" class="nh-count-btn" data-nh-count="1">1 chuồng</button>
+                            <button type="button" id="nh-mode-2" class="nh-count-btn active" data-nh-count="2">2 chuồng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nh-grid-2" id="nh-barns-container"></div>
+            </section>
         </main>
 
         <!-- Dòng chữ ký thương hiệu mờ hiển thị ở tất cả các Tab -->
@@ -5031,7 +5414,7 @@
         const LM_LIST_STORAGE_KEY = 'cp_lay_mau_list_v1';
         const PC_STORAGE_KEY = 'cp_phieu_can_heo_giong_v1';
         const SHARED_FARM_LINK_KEY = 'cp_shared_farm_link_v1';
-
+        const NH_STORAGE_KEY = 'cp_nhiet_do_heo_v3';
         // ==========================================
         // LIÊN KẾT TÊN TRẠI, ĐỊA CHỈ, NGUỒN HEO GIỮA CÁC TAB
         // ==========================================
@@ -5478,7 +5861,7 @@
                 if (raw !== null) {
                     const parsed = JSON.parse(raw);
                     evaluations = Array.isArray(parsed)
-                        ? parsed.filter(item => item && item.id !== 'sample-lcc-2026').map(item => ({ ...item, locked: true }))
+                        ? parsed.filter(item => item && item.id !== 'sample-lcc-2026').map(item => ({ ...item, locked: false }))
                         : [];
                 } else {
                     evaluations = [];
@@ -5712,13 +6095,14 @@
         // ĐIỀU HƯỚNG GIỮA TRANG CHỦ VÀ CÁC MÀN HÌNH CON
         // ==========================================
         const tabMeta = {
-            home: { title: 'HỆ THỐNG BÁO CÁO CHỌN GIỐNG', sub: 'Di truyền giống heo CP miền bắc' },
+            home: { title: 'BÁO CÁO CHỌN GIỐNG', sub: 'Di truyền giống heo CP miền bắc' },
             form: { title: 'Đánh Giá Dịch Tễ', sub: 'Chấm điểm ATSH 32 tiêu chí trại hậu bị' },
             laymau: { title: 'ĐGSK Trước Lấy Mẫu', sub: 'Đánh giá sức khỏe heo trước khi lấy mẫu' },
             chuyengiong: { title: 'Biên Bản Chuyển Giống', sub: 'Kiểm tra heo chuyển giống tại trại hậu bị' },
             report: { title: 'Tổng Hợp File', sub: 'Quản lý, tìm kiếm & xuất Excel/PDF tất cả biểu mẫu' },
             tinhcam: { title: 'Cám ăn & Tỷ lệ chết', sub: 'Tính nhanh cám ăn & tỷ lệ chết 20 chuồng' },
-            phieucan: { title: 'Phiếu Cân Heo Giống', sub: 'C.P Việt Nam - Chi nhánh NM3 Hà Nội' }
+            phieucan: { title: 'Phiếu Cân Heo Giống', sub: 'C.P Việt Nam - Chi nhánh NM3 Hà Nội' },
+            nhietdo: { title: 'Đo Nhiệt Độ Heo', sub: '2 chuồng × 30 con theo mẫu' }
         };
 
         let currentActiveTab = 'home';
@@ -5745,11 +6129,10 @@
             }
 
             if (tabName === 'form' && !isEditing) resetForm();
-            if (tabName === 'report') renderReport();
+            if (tabName === 'report' && typeof renderReport === 'function') renderReport();
             if (tabName === 'chuyengiong') requestAnimationFrame(cgFitPreview);
             if (tabName === 'laymau') requestAnimationFrame(lmFitPreview);
             if (tabName === 'phieucan') pcRenderSlipList();
-
             // Ghi lịch sử để nút Back trên trình duyệt / WebView Android quay về Trang chủ
             if (!fromPopState && tabName !== 'home') {
                 try {
@@ -5936,19 +6319,26 @@
             const sc = computeEvaluationScore(currentAnswers);
             const pct = Math.round((sc.answered / CRITERIA_LIST.length) * 100);
 
-            document.getElementById('criteria-progress-text').textContent = `Đã tick: ${sc.answered}/${CRITERIA_LIST.length}`;
-            document.getElementById('criteria-progress-bar').style.width = `${pct}%`;
-            document.getElementById('live-score-value').textContent = `${fmtPts(sc.score)}/100 điểm`;
+            const progressText = document.getElementById('criteria-progress-text');
+            const progressBar = document.getElementById('criteria-progress-bar');
+            const liveScoreVal = document.getElementById('live-score-value');
+            if (progressText) progressText.textContent = `Đã tick: ${sc.answered}/${CRITERIA_LIST.length}`;
+            if (progressBar) progressBar.style.width = `${pct}%`;
+            if (liveScoreVal) liveScoreVal.textContent = `${fmtPts(sc.score)}/100 điểm`;
 
             const liveBadge = document.getElementById('live-suggest-badge');
-            liveBadge.className = `live-suggest-tag ${sc.propClass}`;
-            liveBadge.textContent = sc.suggestedProposal;
+            if (liveBadge) {
+                liveBadge.className = `live-suggest-tag ${sc.propClass}`;
+                liveBadge.textContent = sc.suggestedProposal;
+            }
 
             const summaryCard = document.getElementById('summary-score-card');
-            summaryCard.className = `score-summary-card ${sc.tierClass}`;
-            document.getElementById('summary-score-big').textContent = fmtPts(sc.score);
+            if (summaryCard) summaryCard.className = `score-summary-card ${sc.tierClass}`;
+            const summaryScoreBig = document.getElementById('summary-score-big');
+            if (summaryScoreBig) summaryScoreBig.textContent = fmtPts(sc.score);
             const ruleLabel = sc.score >= 80 ? '≥ 80đ' : (sc.score >= 60 ? '60 – 79.5đ' : '< 60đ');
-            document.getElementById('summary-suggest-text').textContent = `Gợi ý: ${sc.suggestedProposal} (${ruleLabel})`;
+            const summarySuggestText = document.getElementById('summary-suggest-text');
+            if (summarySuggestText) summarySuggestText.textContent = `Gợi ý: ${sc.suggestedProposal} (${ruleLabel})`;
 
             if (!userOverrodeProposal && sc.answered > 0) {
                 setProposalRadio(sc.suggestedProposal);
@@ -5958,27 +6348,69 @@
         function resetForm() {
             const form = document.getElementById('eval-form');
             if (form) form.reset();
-            document.getElementById('eval-id').value = '';
-            document.getElementById('eval-date').value = getTodayStr(0);
+            const evalIdEl = document.getElementById('eval-id');
+            if (evalIdEl) evalIdEl.value = '';
+            const evalDateEl = document.getElementById('eval-date');
+            if (evalDateEl) evalDateEl.value = getTodayStr(0);
             userOverrodeProposal = false;
             evalSigEngineer = '';
             evalSigEvaluator = '';
             drawDataUrlOnCanvas('eval-canvas-sig-eng', '');
             drawDataUrlOnCanvas('eval-canvas-sig-eval', '');
-            document.getElementById('submit-btn').innerHTML = `
+            const submitBtn = document.getElementById('submit-btn');
+            if (submitBtn) {
+                submitBtn.innerHTML = `
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
                 </svg>
-                🔒 Lưu &amp; Khóa phiếu
+                Lưu phiếu đánh giá
             `;
-            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            }
+            const cancelEditBtn = document.getElementById('cancel-edit-btn');
+            if (cancelEditBtn) cancelEditBtn.classList.add('hidden');
             applySharedFarmLinkToTab('eval');
             updateCriteriaProgress();
         }
 
         window.editEval = function(id) {
-            showToast('Phiếu đã lưu và khóa, không thể chỉnh sửa', 'error');
+            const item = evaluations.find(e => e.id === id);
+            if (!item) return;
+            resetForm();
+            document.getElementById('eval-id').value = item.id;
+            document.getElementById('farm-name').value = item.farmName || '';
+            document.getElementById('farm-address').value = item.address || '';
+            document.getElementById('eval-date').value = item.date || getTodayStr(0);
+            document.getElementById('barn-workers').value = item.barnWorkers || '';
+            document.getElementById('pig-source').value = item.pigSource || '';
+            document.getElementById('evaluator').value = item.evaluator || '';
+            document.getElementById('eval-notes').value = item.notes || '';
+            document.getElementById('engineer-opinion').value = item.engineerOpinion || '';
+
+            evalSigEngineer = item.sigEngineer || '';
+            evalSigEvaluator = item.sigEvaluator || '';
+            drawDataUrlOnCanvas('eval-canvas-sig-eng', evalSigEngineer);
+            drawDataUrlOnCanvas('eval-canvas-sig-eval', evalSigEvaluator);
+
+            if (item.answers) {
+                CRITERIA_LIST.forEach(c => {
+                    const val = item.answers[c.id];
+                    if (val) {
+                        document.querySelectorAll(`input[name="crit_${c.id}"]`).forEach(r => {
+                            if (r.value === val) r.checked = true;
+                        });
+                    }
+                });
+            }
+            if (item.proposal) {
+                userOverrodeProposal = true;
+                setProposalRadio(item.proposal);
+            }
+            updateCriteriaProgress();
+            document.getElementById('submit-btn').textContent = 'Cập nhật phiếu đánh giá';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+            switchTab('form', true);
         };
 
         // ==========================================
@@ -6617,7 +7049,7 @@
                 const raw = localStorage.getItem(CG_LIST_STORAGE_KEY);
                 const parsed = raw ? JSON.parse(raw) : [];
                 cgRecords = Array.isArray(parsed)
-                    ? parsed.filter(r => r && r.id !== 'cg-sample-nam-2026').map(r => ({ ...r, locked: true }))
+                    ? parsed.filter(r => r && r.id !== 'cg-sample-nam-2026').map(r => ({ ...r, locked: false }))
                     : [];
             } catch (_e) {
                 cgRecords = [];
@@ -6676,7 +7108,7 @@
             drawDataUrlOnCanvas('cg-canvas-sig-left', cgState.sigLeftDataUrl);
             drawDataUrlOnCanvas('cg-canvas-sig-right', cgState.sigRightDataUrl);
             const lbl = document.getElementById('cg-editor-mode-label');
-            if (lbl) lbl.textContent = 'Biên bản mới';
+            if (lbl) lbl.textContent = cgState.id ? `Đang sửa: ${cgState.farmName || 'Biên bản'}` : 'Biên bản mới';
         }
 
         function cgRenderSheet() {
@@ -6781,10 +7213,10 @@
                 <div class="cg-saved-item ${r.id === cgState.id ? 'active-item' : ''}">
                     <div style="min-width:0;flex:1;">
                         <div style="font-size:13.5px;font-weight:700;color:var(--text-main);">${escapeHTML(r.farmName || 'Chưa đặt tên')}</div>
-                        <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(r.transferBarn || '—')} • ${formatDisplayDate(r.transferDate)} • 🔒 Đã khóa</div>
+                        <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(r.transferBarn || '—')} • ${formatDisplayDate(r.transferDate)}</div>
                     </div>
                     <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                        <button type="button" class="action-btn" onclick="cgOpenRecord('${escapeHTML(r.id)}')">Xem</button>
+                        <button type="button" class="action-btn edit" onclick="cgOpenRecord('${escapeHTML(r.id)}')">Mở / Sửa</button>
                         <button type="button" class="action-btn export-quick" onclick="reportExportFile('cg:${escapeHTML(r.id)}', 'xlsx')">Excel</button>
                         <button type="button" class="action-btn export-pdf" onclick="reportExportFile('cg:${escapeHTML(r.id)}', 'pdf')">PDF</button>
                         <button type="button" class="action-btn delete" onclick="cgDeleteRecord('${escapeHTML(r.id)}')">✕</button>
@@ -6796,7 +7228,10 @@
         window.cgOpenRecord = function(id) {
             const found = cgRecords.find(r => r.id === id);
             if (!found) return;
-            openLockedFileInReport(`cg:${id}`, 'Biên bản đã lưu và khóa, chỉ có thể xem hoặc xuất file');
+            cgState = { ...cgBlankState(), ...found };
+            cgSyncInputs();
+            cgRenderSheet();
+            cgRenderSavedList();
         };
 
         window.cgDeleteRecord = function(id) {
@@ -6982,20 +7417,21 @@
                     document.getElementById('cg-in-farm-name').focus();
                     return;
                 }
-                const newRec = {
-                    ...cgState,
-                    id: 'cg-' + Date.now(),
-                    locked: true,
-                    createdAt: Date.now()
-                };
-                cgRecords.unshift(newRec);
+                if (cgState.id) {
+                    const idx = cgRecords.findIndex(r => r.id === cgState.id);
+                    if (idx >= 0) cgRecords[idx] = { ...cgState, locked: false };
+                    else cgRecords.unshift({ ...cgState, locked: false });
+                    showToast('Đã cập nhật biên bản chuyển giống');
+                } else {
+                    cgState.id = 'cg-' + Date.now();
+                    cgState.createdAt = Date.now();
+                    cgState.locked = false;
+                    cgRecords.unshift({ ...cgState });
+                    showToast('Đã lưu biên bản chuyển giống mới');
+                }
                 cgSaveRecords();
-                cgState = cgBlankState();
-                applySharedFarmLinkToTab('cg');
                 cgSyncInputs();
-                cgRenderSheet();
                 cgRenderSavedList();
-                openLockedFileInReport(`cg:${newRec.id}`, 'Đã lưu & khóa biên bản chuyển giống');
             });
 
             document.getElementById('cg-export-xlsx-btn').addEventListener('click', () => exportCgExcel(cgState));
@@ -7038,7 +7474,7 @@
                 const raw = localStorage.getItem(LM_LIST_STORAGE_KEY);
                 const parsed = raw ? JSON.parse(raw) : [];
                 lmRecords = Array.isArray(parsed)
-                    ? parsed.filter(r => r && r.id !== 'lm-sample-bai-2026').map(r => ({ ...r, locked: true }))
+                    ? parsed.filter(r => r && r.id !== 'lm-sample-bai-2026').map(r => ({ ...r, locked: false }))
                     : [];
             } catch (_e) {
                 lmRecords = [];
@@ -7073,7 +7509,7 @@
             drawDataUrlOnCanvas('lm-canvas-sig2', lmState.sig2DataUrl);
             drawDataUrlOnCanvas('lm-canvas-sig', lmState.sigDataUrl);
             const lbl = document.getElementById('lm-editor-mode-label');
-            if (lbl) lbl.textContent = 'Phiếu mới';
+            if (lbl) lbl.textContent = lmState.id ? `Đang sửa: ${lmState.farm || 'Phiếu lấy mẫu'}` : 'Phiếu mới';
         }
 
         function lmRenderSheet() {
@@ -7125,10 +7561,10 @@
                 <div class="cg-saved-item ${r.id === lmState.id ? 'active-item' : ''}">
                     <div style="min-width:0;flex:1;">
                         <div style="font-size:13.5px;font-weight:700;color:var(--text-main);">${escapeHTML(r.farm || 'Chưa đặt tên')}</div>
-                        <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(r.barn || '—')} • ${formatDisplayDate(r.date)} • 🔒 Đã khóa</div>
+                        <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(r.barn || '—')} • ${formatDisplayDate(r.date)}</div>
                     </div>
                     <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                        <button type="button" class="action-btn" onclick="lmOpenRecord('${escapeHTML(r.id)}')">Xem</button>
+                        <button type="button" class="action-btn edit" onclick="lmOpenRecord('${escapeHTML(r.id)}')">Mở / Sửa</button>
                         <button type="button" class="action-btn export-quick" onclick="reportExportFile('lm:${escapeHTML(r.id)}', 'xlsx')">Excel</button>
                         <button type="button" class="action-btn export-pdf" onclick="reportExportFile('lm:${escapeHTML(r.id)}', 'pdf')">PDF</button>
                         <button type="button" class="action-btn delete" onclick="lmDeleteRecord('${escapeHTML(r.id)}')">✕</button>
@@ -7140,7 +7576,10 @@
         window.lmOpenRecord = function(id) {
             const found = lmRecords.find(r => r.id === id);
             if (!found) return;
-            openLockedFileInReport(`lm:${id}`, 'Phiếu đã lưu và khóa, chỉ có thể xem hoặc xuất file');
+            lmState = { ...lmBlankState(), ...found };
+            lmSyncInputs();
+            lmRenderSheet();
+            lmRenderSavedList();
         };
 
         window.lmDeleteRecord = function(id) {
@@ -7312,20 +7751,21 @@
                     document.getElementById('lm-in-farm').focus();
                     return;
                 }
-                const newRec = {
-                    ...lmState,
-                    id: 'lm-' + Date.now(),
-                    locked: true,
-                    createdAt: Date.now()
-                };
-                lmRecords.unshift(newRec);
+                if (lmState.id) {
+                    const idx = lmRecords.findIndex(r => r.id === lmState.id);
+                    if (idx >= 0) lmRecords[idx] = { ...lmState, locked: false };
+                    else lmRecords.unshift({ ...lmState, locked: false });
+                    showToast('Đã cập nhật phiếu trước lấy mẫu');
+                } else {
+                    lmState.id = 'lm-' + Date.now();
+                    lmState.createdAt = Date.now();
+                    lmState.locked = false;
+                    lmRecords.unshift({ ...lmState });
+                    showToast('Đã lưu phiếu trước lấy mẫu mới');
+                }
                 lmSaveRecords();
-                lmState = lmBlankState();
-                applySharedFarmLinkToTab('lm');
                 lmSyncInputs();
-                lmRenderSheet();
                 lmRenderSavedList();
-                openLockedFileInReport(`lm:${newRec.id}`, 'Đã lưu & khóa phiếu trước lấy mẫu');
             });
 
             document.getElementById('lm-export-xlsx-btn').addEventListener('click', () => exportLmExcel(lmState));
@@ -7376,14 +7816,18 @@
                     ageWeek: '',
                     initPigs: '',
                     remPigs: '',
+                    transferredPigs: '',
+                    afterTransferPigs: '',
                     feedMode: 'bao',
-                    actualFeed: ''
+                    actualFeed: '',
+                    linked: false
                 });
             }
             return { barns, sigDataUrl: '' };
         }
 
         let tcState = tcCreateDefaultState();
+        const tcBarnCalcCache = {};
 
         function tcLoadState() {
             try {
@@ -7450,7 +7894,7 @@
             container.innerHTML = tcState.barns.map((b, idx) => {
                 const n = b.barn;
                 const isKg = b.feedMode === 'kg';
-                const shouldOpen = idx === 0 || Boolean(b.barnName || b.initPigs || b.remPigs || b.actualFeed || b.ageWeek);
+                const shouldOpen = idx === 0 || Boolean(b.barnName || b.initPigs || b.remPigs || b.transferredPigs || b.afterTransferPigs || b.actualFeed || b.ageWeek);
                 return `
                 <details class="cg-section-card" ${shouldOpen ? 'open' : ''} id="tc-barn-card-${n}">
                     <summary class="cg-section-title">
@@ -7478,6 +7922,17 @@
                             <div>
                                 <label class="field-label" for="tc-b${n}-rem">Số heo còn lại (con)</label>
                                 <input type="number" inputmode="numeric" min="0" id="tc-b${n}-rem" data-barn="${idx}" data-field="remPigs" class="form-control tc-barn-input" placeholder="VD: 670">
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div>
+                                <label class="field-label" for="tc-b${n}-transferred">Số heo đã chuyển giống (con)</label>
+                                <input type="number" inputmode="numeric" min="0" id="tc-b${n}-transferred" data-barn="${idx}" data-field="transferredPigs" class="form-control tc-barn-input" placeholder="VD: 100">
+                            </div>
+                            <div>
+                                <label class="field-label" for="tc-b${n}-after-transfer">Heo còn lại sau chuyển (tính cám)</label>
+                                <input type="number" inputmode="numeric" min="0" id="tc-b${n}-after-transfer" data-barn="${idx}" data-field="afterTransferPigs" class="form-control tc-barn-input" placeholder="Tự tính / nhập tay">
                             </div>
                         </div>
 
@@ -7509,6 +7964,12 @@
                     </div>
 
                     <div id="tc-b${n}-status" class="tc-status-bar hidden"></div>
+
+                    <div class="tc-link-row">
+                        <button type="button" id="tc-b${n}-link-btn" class="tc-link-btn ${b.linked ? 'linked' : ''}" data-barn="${idx}">
+                            ${b.linked ? '🔗 Đang liên kết ĐGSK &amp; Chuyển giống (Bấm để hủy)' : '🔗 Liên kết Cám &amp; Tỷ lệ chết sang ĐGSK &amp; Chuyển giống'}
+                        </button>
+                    </div>
                 </details>`;
             }).join('');
 
@@ -7518,8 +7979,26 @@
                     const field = e.target.dataset.field;
                     if (!tcState.barns[idx]) return;
                     tcState.barns[idx][field] = e.target.value;
+
+                    // Tự động cập nhật ô "Số lượng heo còn lại sau chuyển" khi thay đổi Số heo còn lại hoặc Số heo đã chuyển giống
+                    if (field === 'remPigs' || field === 'transferredPigs') {
+                        const rVal = parseFloat(tcState.barns[idx].remPigs);
+                        const tRaw = parseFloat(tcState.barns[idx].transferredPigs);
+                        const tVal = (!isNaN(tRaw) && tRaw > 0) ? tRaw : 0;
+                        const afterEl = document.getElementById(`tc-b${idx + 1}-after-transfer`);
+                        if (!isNaN(rVal) && rVal >= 0 && tVal <= rVal) {
+                            const calcAfter = String(rVal - tVal);
+                            tcState.barns[idx].afterTransferPigs = calcAfter;
+                            if (afterEl) afterEl.value = calcAfter;
+                        } else {
+                            tcState.barns[idx].afterTransferPigs = '';
+                            if (afterEl) afterEl.value = '';
+                        }
+                    }
+
                     tcSaveState();
                     tcRecalcBarn(idx);
+                    if (tcState.barns[idx].linked) tcSyncLinkedToForms(true);
                 });
             });
 
@@ -7532,8 +8011,95 @@
                     tcSaveState();
                     tcUpdateBarnModeUI(idx);
                     tcRecalcBarn(idx);
+                    if (tcState.barns[idx].linked) tcSyncLinkedToForms(true);
                 });
             });
+
+            container.querySelectorAll('.tc-link-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = Number(e.currentTarget.dataset.barn);
+                    const b = tcState.barns[idx];
+                    if (!b) return;
+                    b.linked = !b.linked;
+                    tcSaveState();
+                    tcUpdateLinkBtnUI(idx);
+                    tcSyncLinkedToForms(false, idx);
+                });
+            });
+        }
+
+        function tcUpdateLinkBtnUI(idx) {
+            const b = tcState.barns[idx];
+            if (!b) return;
+            const btn = document.getElementById(`tc-b${b.barn}-link-btn`);
+            if (!btn) return;
+            btn.classList.toggle('linked', Boolean(b.linked));
+            btn.textContent = b.linked
+                ? '🔗 Đang liên kết ĐGSK & Chuyển giống (Bấm để hủy)'
+                : '🔗 Liên kết Cám & Tỷ lệ chết sang ĐGSK & Chuyển giống';
+        }
+
+        function tcSyncLinkedToForms(silent = false, toggledIdx = -1) {
+            const linkedItems = tcState.barns
+                .map((b, idx) => ({
+                    b,
+                    idx,
+                    label: (b.barnName || '').trim() || `Chuồng ${b.barn}`,
+                    calc: tcBarnCalcCache[idx] || { mortText: '', feedText: '' }
+                }))
+                .filter(item => item.b.linked);
+
+            if (linkedItems.length > 0) {
+                const mortParts = linkedItems
+                    .filter(it => it.calc.mortText)
+                    .map(it => `${it.label}: ${it.calc.mortText}`);
+                const feedParts = linkedItems
+                    .filter(it => it.calc.feedText)
+                    .map(it => `${it.label}: ${it.calc.feedText}`);
+
+                const lmMort = mortParts.join('   ');
+                const lmFeed = feedParts.join('   ');
+
+                const cgMort = linkedItems.length === 1
+                    ? (linkedItems[0].calc.mortText || '')
+                    : mortParts.join(' | ');
+                const cgFeed = linkedItems.length === 1
+                    ? (linkedItems[0].calc.feedText || '')
+                    : feedParts.join(' | ');
+
+                // Đồng bộ sang Tab ĐGSK Trước lấy mẫu
+                if (typeof lmState !== 'undefined') {
+                    if (lmMort) lmState.i1Mort = lmMort;
+                    if (lmFeed) lmState.i2Feed = lmFeed;
+                    if (typeof lmSyncInputs === 'function') lmSyncInputs();
+                    if (typeof lmRenderSheet === 'function') lmRenderSheet();
+                }
+
+                // Đồng bộ sang Tab Biên bản chuyển giống
+                if (typeof cgState !== 'undefined') {
+                    if (cgMort) cgState.s21Mort = cgMort;
+                    if (cgFeed) cgState.s21Feed = cgFeed;
+                    if (typeof cgSyncInputs === 'function') cgSyncInputs();
+                    if (typeof cgRenderSheet === 'function') cgRenderSheet();
+                }
+
+                if (!silent && toggledIdx >= 0) {
+                    const toggled = tcState.barns[toggledIdx];
+                    const name = (toggled && toggled.barnName && toggled.barnName.trim()) || `Chuồng ${toggledIdx + 1}`;
+                    if (toggled && toggled.linked) {
+                        const hasNums = Boolean((tcBarnCalcCache[toggledIdx] || {}).mortText || (tcBarnCalcCache[toggledIdx] || {}).feedText);
+                        showToast(hasNums
+                            ? `Đã liên kết ${name} sang ĐGSK Trước lấy mẫu & Biên bản chuyển giống`
+                            : `Đã bật liên kết ${name} — số liệu sẽ tự đồng bộ khi nhập`);
+                    } else {
+                        showToast(`Đã hủy liên kết ${name}`);
+                    }
+                }
+            } else if (!silent && toggledIdx >= 0) {
+                const toggled = tcState.barns[toggledIdx];
+                const name = (toggled && toggled.barnName && toggled.barnName.trim()) || `Chuồng ${toggledIdx + 1}`;
+                showToast(`Đã hủy liên kết ${name}`);
+            }
         }
 
         function tcSyncInputs() {
@@ -7544,8 +8110,11 @@
                 setVal(`tc-b${n}-week`, b.ageWeek);
                 setVal(`tc-b${n}-init`, b.initPigs);
                 setVal(`tc-b${n}-rem`, b.remPigs);
+                setVal(`tc-b${n}-transferred`, b.transferredPigs);
+                setVal(`tc-b${n}-after-transfer`, b.afterTransferPigs);
                 setVal(`tc-b${n}-feed`, b.actualFeed);
                 tcUpdateBarnModeUI(idx);
+                tcUpdateLinkBtnUI(idx);
             });
             drawDataUrlOnCanvas('tc-canvas-sig', tcState.sigDataUrl);
         }
@@ -7556,6 +8125,9 @@
             const n = b.barn;
             const initVal = parseFloat(b.initPigs);
             const remVal = parseFloat(b.remPigs);
+            const transRaw = parseFloat(b.transferredPigs);
+            const transVal = (!isNaN(transRaw) && transRaw > 0) ? transRaw : 0;
+            const afterRaw = parseFloat(b.afterTransferPigs);
             const actVal = parseFloat(b.actualFeed);
             const wk = tcParseWeek(b.ageWeek);
             const hasStdWeek = !isNaN(wk) && Object.prototype.hasOwnProperty.call(TC_FEED_STD_BY_WEEK, wk);
@@ -7576,82 +8148,96 @@
             if (titleEl) {
                 titleEl.textContent = cleanName
                     ? `${cleanName}${!isNaN(wk) ? ` (${wk}W)` : ''}`
-                    : (!isNaN(wk) ? `${wk}W` : '');
+                    : `Chuồng ${n}${!isNaN(wk) ? ` (${wk}W)` : ''}`;
             }
 
+            // 1. Tỷ lệ chết: chỉ tính theo Số heo nhập và Số heo còn lại
             let mortPct = NaN;
             if (!isNaN(initVal) && initVal > 0 && !isNaN(remVal) && remVal >= 0 && initVal >= remVal) {
                 const dead = initVal - remVal;
                 mortPct = (dead / initVal) * 100;
-                outMort.textContent = `${mortPct.toFixed(2)}%`;
-                outDead.textContent = `Hao hụt: ${dead} con`;
-                boxMort.className = `tc-result-box ${mortPct <= 3 ? 'highlight-green' : (mortPct <= 6 ? 'highlight-amber' : 'highlight-red')}`;
+                if (outMort) outMort.textContent = `${mortPct.toFixed(2)}%`;
+                if (outDead) outDead.textContent = `Hao hụt: ${dead} con`;
+                if (boxMort) boxMort.className = `tc-result-box ${mortPct <= 3 ? 'highlight-green' : (mortPct <= 6 ? 'highlight-amber' : 'highlight-red')}`;
             } else {
-                outMort.textContent = '—';
-                outDead.textContent = 'Nhập heo nhập & còn lại';
-                boxMort.className = 'tc-result-box';
+                if (outMort) outMort.textContent = '—';
+                if (outDead) outDead.textContent = 'Nhập heo nhập & còn lại';
+                if (boxMort) boxMort.className = 'tc-result-box';
             }
 
+            // 2. Tiêu chuẩn cám: tính theo ô "Heo còn lại sau chuyển" (ưu tiên giá trị nhập/tự tính ở ô này)
+            const invalidTransfer = !isNaN(remVal) && transVal > remVal && isNaN(afterRaw);
+            let feedPigs = NaN;
+            if (!isNaN(afterRaw) && afterRaw >= 0) {
+                feedPigs = afterRaw;
+            } else if (!isNaN(remVal) && remVal >= 0 && transVal <= remVal) {
+                feedPigs = remVal - transVal;
+            }
+            const hasFeedPigs = !isNaN(feedPigs) && feedPigs > 0;
             const statusNotes = [];
-            if (!hasStdWeek) {
-                const hasRem = !isNaN(remVal) && remVal > 0;
+
+            if (invalidTransfer) {
+                if (outFeed) outFeed.textContent = 'Lỗi SL';
+                if (outFeedKg) outFeedKg.textContent = 'Heo đã chuyển > heo còn lại';
+                if (boxFeed) boxFeed.className = 'tc-result-box highlight-red';
+            } else if (!hasStdWeek) {
                 if (!isNaN(actVal) && actVal >= 0) {
                     if (isKgMode) {
-                        outFeed.textContent = `${actVal.toFixed(2)} kg/con`;
-                        outFeedKg.textContent = hasRem
-                            ? `Quy đổi: ${((remVal * actVal) / TC_BAG_KG).toFixed(1)} Bao (chưa có chuẩn tuần)`
+                        if (outFeed) outFeed.textContent = `${actVal.toFixed(2)} kg/con`;
+                        if (outFeedKg) outFeedKg.textContent = hasFeedPigs
+                            ? `Quy đổi (${feedPigs} con): ${((feedPigs * actVal) / TC_BAG_KG).toFixed(1)} Bao`
                             : 'Nhập tuần tuổi (4–28) để đối chiếu chuẩn';
                     } else {
                         const actStr = Number.isInteger(actVal) ? String(actVal) : actVal.toFixed(1);
-                        outFeed.textContent = `${actStr} Bao`;
-                        outFeedKg.textContent = hasRem
-                            ? `TT: ${((actVal * TC_BAG_KG) / remVal).toFixed(2)} kg/con (nhập tuần 4–28)`
+                        if (outFeed) outFeed.textContent = `${actStr} Bao`;
+                        if (outFeedKg) outFeedKg.textContent = hasFeedPigs
+                            ? `TT (${feedPigs} con): ${((actVal * TC_BAG_KG) / feedPigs).toFixed(2)} kg/con`
                             : 'Nhập tuần tuổi (4–28) để đối chiếu chuẩn';
                     }
                 } else {
-                    outFeed.textContent = '—';
-                    outFeedKg.textContent = !isNaN(wk)
+                    if (outFeed) outFeed.textContent = '—';
+                    if (outFeedKg) outFeedKg.textContent = !isNaN(wk)
                         ? `Tuần ${wk}W nằm ngoài bảng chuẩn (4W–28W)`
                         : 'Nhập tuần tuổi (4–28) để đối chiếu';
                 }
-                boxFeed.className = 'tc-result-box';
+                if (boxFeed) boxFeed.className = 'tc-result-box';
             } else if (isKgMode) {
-                const hasRem = !isNaN(remVal) && remVal > 0;
-                const stdBags = hasRem ? (remVal * stdKg) / TC_BAG_KG : NaN;
+                const stdBags = hasFeedPigs ? (feedPigs * stdKg) / TC_BAG_KG : NaN;
+                const stdBagsRound = hasFeedPigs ? Math.round(stdBags) : NaN;
                 if (!isNaN(actVal) && actVal >= 0) {
-                    outFeed.textContent = `${actVal.toFixed(2)} / ${stdKg.toFixed(2)} kg`;
+                    if (outFeed) outFeed.textContent = `${actVal.toFixed(2)} / ${stdKg.toFixed(2)} kg`;
                     const diffPct = ((actVal - stdKg) / stdKg) * 100;
-                    const actBags = hasRem ? (remVal * actVal) / TC_BAG_KG : NaN;
-                    outFeedKg.textContent = hasRem
-                        ? `Quy đổi: ${actBags.toFixed(1)} / ${stdBags.toFixed(1)} Bao (${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%)`
+                    const actBags = hasFeedPigs ? (feedPigs * actVal) / TC_BAG_KG : NaN;
+                    if (outFeedKg) outFeedKg.textContent = hasFeedPigs
+                        ? `${feedPigs} con: ${actBags.toFixed(1)} / ${stdBagsRound} Bao (${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%)`
                         : `Chênh chuẩn ${wk}W: ${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%`;
-                    boxFeed.className = `tc-result-box ${actVal >= stdKg * 0.95 ? 'highlight-green' : (actVal >= stdKg * 0.85 ? 'highlight-amber' : 'highlight-red')}`;
+                    if (boxFeed) boxFeed.className = `tc-result-box ${actVal >= stdKg * 0.95 ? 'highlight-green' : (actVal >= stdKg * 0.85 ? 'highlight-amber' : 'highlight-red')}`;
                     statusNotes.push(actVal >= stdKg ? `Heo ăn đạt/vượt tiêu chuẩn tuần ${wk}W (${stdKg.toFixed(2)} kg/con).` : `Heo ăn thấp hơn tiêu chuẩn tuần ${wk}W (${stdKg.toFixed(2)} kg/con).`);
                 } else {
-                    outFeed.textContent = `Chuẩn: ${stdKg.toFixed(2)} kg`;
-                    outFeedKg.textContent = hasRem ? `Chuẩn ngày: ${stdBags.toFixed(1)} Bao` : `Định mức tuần ${wk}W`;
-                    boxFeed.className = 'tc-result-box';
+                    if (outFeed) outFeed.textContent = `Chuẩn: ${stdKg.toFixed(2)} kg`;
+                    if (outFeedKg) outFeedKg.textContent = hasFeedPigs ? `Chuẩn (${feedPigs} con): ${stdBagsRound} Bao` : `Định mức tuần ${wk}W`;
+                    if (boxFeed) boxFeed.className = 'tc-result-box';
                 }
             } else {
-                const hasRem = !isNaN(remVal) && remVal > 0;
-                if (hasRem) {
-                    const stdBags = (remVal * stdKg) / TC_BAG_KG;
+                if (hasFeedPigs) {
+                    const stdBags = (feedPigs * stdKg) / TC_BAG_KG;
+                    const stdBagsRound = Math.round(stdBags);
                     if (!isNaN(actVal) && actVal >= 0) {
                         const actStr = Number.isInteger(actVal) ? String(actVal) : actVal.toFixed(1);
-                        const actKgPerPig = (actVal * TC_BAG_KG) / remVal;
-                        outFeed.textContent = `${actStr} / ${stdBags.toFixed(1)} Bao`;
-                        outFeedKg.textContent = `TT: ${actKgPerPig.toFixed(2)} / Chuẩn: ${stdKg.toFixed(2)} kg/con`;
-                        boxFeed.className = `tc-result-box ${actVal >= stdBags * 0.95 ? 'highlight-green' : (actVal >= stdBags * 0.85 ? 'highlight-amber' : 'highlight-red')}`;
-                        statusNotes.push(actVal >= stdBags ? `Heo ăn đạt/vượt tiêu chuẩn tuần ${wk}W (${stdBags.toFixed(1)} bao).` : `Heo ăn thấp hơn tiêu chuẩn tuần ${wk}W (${stdBags.toFixed(1)} bao).`);
+                        const actKgPerPig = (actVal * TC_BAG_KG) / feedPigs;
+                        if (outFeed) outFeed.textContent = `${actStr} / ${stdBagsRound} Bao`;
+                        if (outFeedKg) outFeedKg.textContent = `${feedPigs} con • TT: ${actKgPerPig.toFixed(2)} / Chuẩn: ${stdKg.toFixed(2)} kg`;
+                        if (boxFeed) boxFeed.className = `tc-result-box ${actVal >= stdBagsRound * 0.95 ? 'highlight-green' : (actVal >= stdBagsRound * 0.85 ? 'highlight-amber' : 'highlight-red')}`;
+                        statusNotes.push(actVal >= stdBagsRound ? `Heo ăn đạt/vượt tiêu chuẩn tuần ${wk}W (${stdBagsRound} bao cho ${feedPigs} con).` : `Heo ăn thấp hơn tiêu chuẩn tuần ${wk}W (${stdBagsRound} bao cho ${feedPigs} con).`);
                     } else {
-                        outFeed.textContent = `Chuẩn: ${stdBags.toFixed(1)} Bao`;
-                        outFeedKg.textContent = `Định mức ${wk}W: ${stdKg.toFixed(2)} kg/con`;
-                        boxFeed.className = 'tc-result-box';
+                        if (outFeed) outFeed.textContent = `Chuẩn: ${stdBagsRound} Bao`;
+                        if (outFeedKg) outFeedKg.textContent = `${feedPigs} con • Định mức ${wk}W: ${stdKg.toFixed(2)} kg/con`;
+                        if (boxFeed) boxFeed.className = 'tc-result-box';
                     }
                 } else {
-                    outFeed.textContent = `Chuẩn: ${stdKg.toFixed(2)} kg/c`;
-                    outFeedKg.textContent = 'Nhập số heo còn lại để tính số bao';
-                    boxFeed.className = 'tc-result-box';
+                    if (outFeed) outFeed.textContent = `Chuẩn: ${stdKg.toFixed(2)} kg/c`;
+                    if (outFeedKg) outFeedKg.textContent = 'Nhập heo còn lại sau chuyển để tính số bao';
+                    if (boxFeed) boxFeed.className = 'tc-result-box';
                 }
             }
 
@@ -7667,7 +8253,7 @@
             if (badgeEl) {
                 const parts = [];
                 if (!isNaN(mortPct)) parts.push(`Chết ${mortPct.toFixed(1)}%`);
-                if (outFeed.textContent !== '—' && !outFeed.textContent.startsWith('Chuẩn:')) parts.push(outFeed.textContent);
+                if (outFeed && outFeed.textContent !== '—' && !outFeed.textContent.startsWith('Chuẩn:')) parts.push(outFeed.textContent);
                 if (parts.length > 0) {
                     badgeEl.textContent = parts.join(' • ');
                     badgeEl.classList.add('has-data');
@@ -7676,6 +8262,11 @@
                     badgeEl.classList.remove('has-data');
                 }
             }
+
+            tcBarnCalcCache[idx] = {
+                mortText: !isNaN(mortPct) ? `${mortPct.toFixed(2)}%` : '',
+                feedText: (outFeed && outFeed.textContent && outFeed.textContent !== '—' && outFeed.textContent !== 'Lỗi SL') ? outFeed.textContent : ''
+            };
         }
 
         function tcRecalcAll() {
@@ -7688,6 +8279,7 @@
             tcBuildBarnsUI();
             tcSyncInputs();
             tcRecalcAll();
+            tcSyncLinkedToForms(true);
 
             setupSignaturePad('tc-canvas-sig', 'tc-clear-sig', 'tc-upload-sig', (url) => {
                 tcState.sigDataUrl = url;
@@ -8406,266 +8998,252 @@
         }
 
         // ==========================================
-        // TAB 3: TỔNG HỢP FILE TỪ TẤT CẢ CÁC TAB
+        // MODULE TAB 8: ĐO NHIỆT ĐỘ HEO (2 CHUỒNG × 30 CON)
         // ==========================================
-        let reportFilterType = 'all';
-        let reportSearchQuery = '';
-        let reportSelectedKey = '';
-
-        function getAllCombinedReportFiles() {
-            const items = [];
-            evaluations.forEach(e => {
-                const sc = computeEvaluationScore(e.answers);
-                items.push({
-                    key: `eval:${e.id}`, type: 'eval', id: e.id,
-                    title: e.farmName || 'Trại chưa đặt tên',
-                    date: e.date || '', createdAt: e.createdAt || 0,
-                    tag: 'Dịch tễ', tagClass: 'tag-eval', cardClass: 'card-eval',
-                    chip1: `${fmtPts(sc.score)}/100đ`, chip2: e.proposal || 'Chưa kết luận',
-                    searchText: `${e.farmName} ${e.address} ${e.pigSource} ${e.date}`.toLowerCase(),
-                    raw: e
-                });
-            });
-            lmRecords.forEach(r => {
-                items.push({
-                    key: `lm:${r.id}`, type: 'lm', id: r.id,
-                    title: r.farm || 'Trại chưa đặt tên',
-                    date: r.date || '', createdAt: r.createdAt || 0,
-                    tag: 'Lấy mẫu', tagClass: 'tag-lm', cardClass: 'card-lm',
-                    chip1: r.barn || '—', chip2: r.age || 'Trước lấy mẫu',
-                    searchText: `${r.farm} ${r.address} ${r.barn} ${r.date}`.toLowerCase(),
-                    raw: r
-                });
-            });
-            cgRecords.forEach(r => {
-                items.push({
-                    key: `cg:${r.id}`, type: 'cg', id: r.id,
-                    title: r.farmName || 'Trại chưa đặt tên',
-                    date: r.transferDate || '', createdAt: r.createdAt || 0,
-                    tag: 'Chuyển giống', tagClass: 'tag-cg', cardClass: 'card-cg',
-                    chip1: r.transferBarn || '—', chip2: r.farmCode || 'ĐGSK giống',
-                    searchText: `${r.farmName} ${r.farmCode} ${r.address} ${r.transferDate}`.toLowerCase(),
-                    raw: r
-                });
-            });
-            pcSlips.forEach(s => {
-                const t = pcCalcSlipTotals(s);
-                items.push({
-                    key: `pc:${s.id}`, type: 'pc', id: s.id,
-                    title: `${s.giltName || 'Trại hậu bị'} → ${s.sowName || s.sowCode || 'Trại nái'}`,
-                    date: s.catchDate || '', createdAt: s.createdAt || 0,
-                    tag: 'Phiếu cân', tagClass: 'tag-pc', cardClass: 'card-pc',
-                    chip1: `${t.totalPigs} con • ${pcFmtNum(t.totalNet)} kg`, chip2: s.truckNo ? `Xe ${s.truckNo}` : (s.slipNo || 'Phiếu cân'),
-                    searchText: `${s.giltName} ${s.sowName} ${s.truckNo} ${s.slipNo} ${s.catchDate}`.toLowerCase(),
-                    raw: s
-                });
-            });
-            return items.sort((a, b) => String(b.date).localeCompare(String(a.date)) || b.createdAt - a.createdAt);
+        function nhDefaultDateText() {
+            const d = new Date();
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yyyy = d.getFullYear();
+            const session = d.getHours() < 12 ? 'Sáng' : 'Chiều';
+            return `${session} ${dd}/${mm}/${yyyy}`;
         }
 
-        function setReportFilter(type) {
-            reportFilterType = type;
-            document.querySelectorAll('[data-rep-filter]').forEach(b => b.classList.toggle('active', b.dataset.repFilter === type));
-            document.querySelectorAll('[data-rep-kpi]').forEach(k => k.classList.toggle('kpi-active', k.dataset.repKpi === type));
-            renderReport();
+        function nhCreateDefaultState() {
+            return {
+                barnCount: 2,
+                barns: [
+                    {
+                        farm: '',
+                        date: '',
+                        barnLabel: '',
+                        position: '',
+                        temps: new Array(30).fill('')
+                    },
+                    {
+                        farm: '',
+                        date: '',
+                        barnLabel: '',
+                        position: '',
+                        temps: new Array(30).fill('')
+                    }
+                ]
+            };
         }
 
-        window.openLockedFileInReport = function(key, toastMsg = '') {
-            reportFilterType = 'all';
-            reportSearchQuery = '';
-            const searchEl = document.getElementById('report-search-input');
-            if (searchEl) searchEl.value = '';
-            document.querySelectorAll('[data-rep-filter]').forEach(b => b.classList.toggle('active', b.dataset.repFilter === 'all'));
-            document.querySelectorAll('[data-rep-kpi]').forEach(k => k.classList.toggle('kpi-active', k.dataset.repKpi === 'all'));
-            reportSelectedKey = key;
-            switchTab('report');
-            if (toastMsg) showToast(toastMsg);
-        };
+        let nhState = nhCreateDefaultState();
 
-        function renderReport() {
-            const all = getAllCombinedReportFiles();
-            const cEval = evaluations.length, cLm = lmRecords.length, cCg = cgRecords.length, cPc = pcSlips.length;
-            const cAll = all.length;
+        function nhLoadState() {
+            try {
+                const raw = localStorage.getItem(NH_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.barns) && parsed.barns.length === 2) {
+                        nhState = {
+                            barnCount: parsed.barnCount === 1 ? 1 : 2,
+                            barns: parsed.barns.map((b) => ({
+                                farm: String(b.farm || ''),
+                                date: String(b.date || ''),
+                                barnLabel: String(b.barnLabel || ''),
+                                position: String(b.position || ''),
+                                temps: Array.isArray(b.temps) && b.temps.length === 30
+                                    ? b.temps.map(v => String(v == null ? '' : v))
+                                    : new Array(30).fill('')
+                            }))
+                        };
+                    }
+                }
+            } catch (_e) {}
+        }
 
-            const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-            setT('rep-kpi-all', cAll); setT('rep-kpi-eval', cEval); setT('rep-kpi-lm', cLm); setT('rep-kpi-cg', cCg); setT('rep-kpi-pc', cPc);
-            setT('rep-cnt-all', cAll); setT('rep-cnt-eval', cEval); setT('rep-cnt-lm', cLm); setT('rep-cnt-cg', cCg); setT('rep-cnt-pc', cPc);
+        function nhSaveState() {
+            try {
+                localStorage.setItem(NH_STORAGE_KEY, JSON.stringify(nhState));
+            } catch (_e) {}
+        }
 
-            const filtered = all.filter(it => {
-                if (reportFilterType !== 'all' && it.type !== reportFilterType) return false;
-                if (reportSearchQuery && !it.searchText.includes(reportSearchQuery.toLowerCase())) return false;
-                return true;
+        function nhSyncFarmFromLink() {
+            if (sharedFarmLink && sharedFarmLink.enabled && sharedFarmLink.farmName) {
+                let changed = false;
+                nhState.barns.forEach((b, i) => {
+                    if (!b.farm) {
+                        b.farm = sharedFarmLink.farmName;
+                        const el = document.getElementById(`nh-farm-${i}`);
+                        if (el) el.value = b.farm;
+                        changed = true;
+                    }
+                });
+                if (changed) nhSaveState();
+            }
+        }
+
+        function nhIsFever(val) {
+            const num = parseFloat(String(val).replace(',', '.'));
+            return !isNaN(num) && num >= 39.5;
+        }
+
+        function nhRandomTemp() {
+            return (38 + Math.floor(Math.random() * 12) * 0.1).toFixed(1);
+        }
+
+        function nhCalcBarnStat(temps) {
+            let count = 0;
+            let fever = 0;
+            (temps || []).forEach(v => {
+                const num = parseFloat(String(v || '').replace(',', '.'));
+                if (!isNaN(num)) {
+                    count++;
+                    if (num >= 39.5) fever++;
+                }
             });
+            return { count, fever };
+        }
 
-            const listEl = document.getElementById('report-all-list');
-            const emptyEl = document.getElementById('report-empty-state');
-            const previewCard = document.getElementById('vertical-preview-card');
-            const selEl = document.getElementById('report-farm-select');
+        function nhUpdateBarnStatBadge(bi) {
+            const b = nhState.barns[bi];
+            const el = document.getElementById(`nh-barn-stat-${bi}`);
+            if (!b || !el) return;
+            const st = nhCalcBarnStat(b.temps);
+            el.textContent = st.fever > 0 ? `${st.count}/30 • ${st.fever} sốt` : `${st.count}/30 con`;
+            el.classList.toggle('has-fever', st.fever > 0);
+        }
 
-            if (filtered.length === 0) {
-                listEl.innerHTML = '';
-                emptyEl.classList.add('show');
-                previewCard.classList.add('hidden');
-                return;
-            }
+        function nhUpdateCountModeUI() {
+            const isSingle = nhState.barnCount === 1;
+            const btn1 = document.getElementById('nh-mode-1');
+            const btn2 = document.getElementById('nh-mode-2');
+            const container = document.getElementById('nh-barns-container');
+            if (btn1) btn1.classList.toggle('active', isSingle);
+            if (btn2) btn2.classList.toggle('active', !isSingle);
+            if (container) container.classList.toggle('single-barn', isSingle);
+        }
 
-            emptyEl.classList.remove('show');
-            if (!reportSelectedKey || !filtered.some(x => x.key === reportSelectedKey)) {
-                reportSelectedKey = filtered[0].key;
-            }
-            if (selEl) {
-                selEl.innerHTML = filtered.map(it => `<option value="${escapeHTML(it.key)}">${escapeHTML(it.title)}</option>`).join('');
-                selEl.value = reportSelectedKey;
-            }
+        function nhRenderBarns() {
+            const container = document.getElementById('nh-barns-container');
+            if (!container) return;
 
-            // Chỉ hiển thị 4 thao tác: Xem, Excel, PDF, Xóa (không có nút Sửa vì file đã khóa)
-            listEl.innerHTML = filtered.map(it => `
-                <article class="report-file-card ${it.cardClass} ${it.key === reportSelectedKey ? 'selected-file' : ''}">
-                    <div class="report-file-top">
-                        <div class="report-file-title">${escapeHTML(it.title)}</div>
-                        <span class="report-type-tag ${it.tagClass}">${it.tag}</span>
+            nhUpdateCountModeUI();
+            const visibleCount = nhState.barnCount === 1 ? 1 : 2;
+
+            container.innerHTML = nhState.barns.slice(0, visibleCount).map((b, bi) => {
+                let rowsHtml = '';
+                for (let r = 0; r < 15; r++) {
+                    const i1 = r;
+                    const i2 = r + 15;
+                    const v1 = b.temps[i1] || '';
+                    const v2 = b.temps[i2] || '';
+                    rowsHtml += `
+                        <tr>
+                            <td class="nh-stt-cell">${i1 + 1}</td>
+                            <td><input type="text" inputmode="decimal" class="nh-val-input ${nhIsFever(v1) ? 'fever' : ''}" data-barn="${bi}" data-idx="${i1}" value="${escapeHTML(v1)}" aria-label="Chuồng ${bi + 1} con ${i1 + 1}"></td>
+                            <td class="nh-stt-cell">${i2 + 1}</td>
+                            <td><input type="text" inputmode="decimal" class="nh-val-input ${nhIsFever(v2) ? 'fever' : ''}" data-barn="${bi}" data-idx="${i2}" value="${escapeHTML(v2)}" aria-label="Chuồng ${bi + 1} con ${i2 + 1}"></td>
+                        </tr>
+                    `;
+                }
+
+                const barnPlaceholder = bi === 0 ? 'VD: Chuồng 01 - 25W' : 'VD: Chuồng 02 - 26W';
+                return `
+                    <div class="nh-barn-col">
+                        <div class="nh-barn-actions">
+                            <button type="button" class="nh-barn-auto-btn" data-barn="${bi}" data-nh-act="auto">🎲 Tự động</button>
+                            <button type="button" class="nh-barn-clear-btn" data-barn="${bi}" data-nh-act="clear">🗑 Xóa số</button>
+                        </div>
+
+                        <div class="nh-barn-card">
+                            <table class="nh-meta-table">
+                                <tr>
+                                    <td class="nh-meta-lbl">Trại HB:</td>
+                                    <td><input type="text" id="nh-farm-${bi}" class="nh-meta-input" data-barn="${bi}" data-meta="farm" value="${escapeHTML(b.farm)}" placeholder="VD: Nguyễn Thị Hường - HT"></td>
+                                </tr>
+                                <tr>
+                                    <td class="nh-meta-lbl">Ngày đo:</td>
+                                    <td><input type="text" class="nh-meta-input" data-barn="${bi}" data-meta="date" value="${escapeHTML(b.date)}" placeholder="VD: Chiều/Sáng ..."></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"><input type="text" class="nh-meta-input" data-barn="${bi}" data-meta="barnLabel" value="${escapeHTML(b.barnLabel)}" placeholder="${barnPlaceholder}"></td>
+                                </tr>
+                                <tr>
+                                    <td class="nh-meta-lbl">Vị trí đo:</td>
+                                    <td><input type="text" class="nh-meta-input" data-barn="${bi}" data-meta="position" value="${escapeHTML(b.position)}" placeholder="VD: lỗ tai"></td>
+                                </tr>
+                            </table>
+
+                            <table class="nh-temp-table">
+                                <thead>
+                                    <tr>
+                                        <th>STT</th>
+                                        <th>Nhiệt độ</th>
+                                        <th>STT</th>
+                                        <th>Nhiệt độ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rowsHtml}</tbody>
+                            </table>
+                        </div>
                     </div>
-                    <div class="report-file-chips">
-                        <span class="report-info-chip">📅 ${formatDisplayDate(it.date)}</span>
-                        <span class="report-info-chip chip-accent">${escapeHTML(it.chip1)}</span>
-                        <span class="report-info-chip">${escapeHTML(it.chip2)}</span>
-                        <span class="report-info-chip chip-locked">🔒 Đã khóa</span>
-                    </div>
-                    <div class="report-file-actions">
-                        <button type="button" class="action-btn" onclick="reportSelectFile('${escapeHTML(it.key)}')">Xem</button>
-                        <button type="button" class="action-btn export-quick" onclick="reportExportFile('${escapeHTML(it.key)}', 'xlsx')">Excel</button>
-                        <button type="button" class="action-btn export-pdf" onclick="reportExportFile('${escapeHTML(it.key)}', 'pdf')">PDF</button>
-                        <button type="button" class="action-btn delete" onclick="reportDeleteFile('${escapeHTML(it.key)}')" aria-label="Xóa">✕</button>
-                    </div>
-                </article>
-            `).join('');
+                `;
+            }).join('');
 
-            renderVerticalPreview(filtered.find(x => x.key === reportSelectedKey) || filtered[0]);
+            container.querySelectorAll('.nh-meta-input').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const bi = Number(e.target.dataset.barn);
+                    const key = e.target.dataset.meta;
+                    if (!nhState.barns[bi]) return;
+                    nhState.barns[bi][key] = e.target.value;
+                    nhSaveState();
+                });
+            });
+
+            container.querySelectorAll('.nh-val-input').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const bi = Number(e.target.dataset.barn);
+                    const idx = Number(e.target.dataset.idx);
+                    if (!nhState.barns[bi]) return;
+                    const val = e.target.value;
+                    nhState.barns[bi].temps[idx] = val;
+                    e.target.classList.toggle('fever', nhIsFever(val));
+                    nhUpdateBarnStatBadge(bi);
+                    nhSaveState();
+                });
+            });
+
+            container.querySelectorAll('[data-nh-act]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const bi = Number(btn.dataset.barn);
+                    const act = btn.dataset.nhAct;
+                    const barn = nhState.barns[bi];
+                    if (!barn) return;
+                    const label = (barn.barnLabel || '').trim() || `Chuồng ${bi + 1}`;
+
+                    if (act === 'auto') {
+                        for (let i = 0; i < 30; i++) {
+                            barn.temps[i] = nhRandomTemp();
+                        }
+                        nhSaveState();
+                        nhRenderBarns();
+                        showToast(`Đã điền tự động nhiệt độ (38.0 – 39.1°C) cho ${label}`);
+                    } else if (act === 'clear') {
+                        barn.temps = new Array(30).fill('');
+                        nhSaveState();
+                        nhRenderBarns();
+                        showToast(`Đã xóa số nhiệt độ của ${label}`);
+                    }
+                });
+            });
         }
 
-        function renderVerticalPreview(fileObj) {
-            const card = document.getElementById('vertical-preview-card');
-            if (!fileObj) { card.classList.add('hidden'); return; }
-            card.classList.remove('hidden');
+        function nhInit() {
+            nhLoadState();
+            nhRenderBarns();
 
-            const metaEl = document.getElementById('vertical-preview-meta');
-            const tableWrap = document.getElementById('vertical-preview-table-wrap');
-            const thead = document.getElementById('vertical-preview-thead');
-            const tbody = document.getElementById('vertical-preview-body');
-            const kvEl = document.getElementById('vertical-preview-kv');
-            const footEl = document.getElementById('vertical-preview-footer');
-            const badgeEl = document.getElementById('preview-badge');
-
-            document.getElementById('preview-doc-title').textContent = fileObj.title;
-            document.getElementById('preview-doc-sub').textContent = `${fileObj.tag} • Ngày ${formatDisplayDate(fileObj.date)} • 🔒 Đã khóa chỉnh sửa`;
-            badgeEl.className = `report-type-tag ${fileObj.tagClass}`;
-            badgeEl.textContent = fileObj.tag;
-
-            const cell = (lbl, val, cls = '') => `<div class="preview-meta-cell ${cls}"><span class="preview-meta-lbl">${lbl}</span><span class="preview-meta-val">${escapeHTML(val || '—')}</span></div>`;
-
-            if (fileObj.type === 'eval') {
-                const it = fileObj.raw;
-                const sc = computeEvaluationScore(it.answers);
-                metaEl.innerHTML = `<div class="preview-meta-grid">${cell('Trại / Chủ trại', it.farmName, 'span-2')}${cell('Ngày đánh giá', formatDisplayDate(it.date))}${cell('Tổng điểm ATSH', `${fmtPts(sc.score)} / 100 điểm`, 'highlight')}${cell('Đề xuất', it.proposal, 'span-2 highlight')}</div>`;
-                tableWrap.classList.remove('hidden');
-                kvEl.classList.add('hidden');
-                thead.innerHTML = '<tr><th style="text-align:center;width:34px;">STT</th><th>Nội dung đánh giá</th><th style="width:28%;">Kết quả</th><th style="text-align:center;width:52px;">Điểm</th></tr>';
-                tbody.innerHTML = CRITERIA_LIST.map(c => {
-                    const ans = (it.answers && it.answers[c.id]) ? it.answers[c.id] : '';
-                    const pts = ans ? getOptionPoints(c.id, ans) : 0;
-                    return `<tr><td class="col-stt">${c.id}</td><td>${escapeHTML(c.text)}</td><td class="col-res">${escapeHTML(ans || '—')}</td><td class="col-pts">${fmtPts(pts)}/${fmtPts(c.maxPts)}</td></tr>`;
-                }).join('');
-                footEl.innerHTML = `<div><strong>Ghi chú:</strong> <span class="preview-note-text">${escapeHTML(it.notes || 'Không có')}</span></div><div><strong>Ý kiến kỹ sư:</strong> <span class="preview-note-text">${escapeHTML(it.engineerOpinion || '—')}</span></div>`;
-            } else if (fileObj.type === 'lm') {
-                const d = fileObj.raw;
-                metaEl.innerHTML = `<div class="preview-meta-grid">${cell('Trại HB', d.farm, 'span-2')}${cell('Chuồng lấy mẫu', d.barn)}${cell('Tuần tuổi', d.age)}${cell('Người lấy mẫu', d.sampler, 'span-2')}</div>`;
-                tableWrap.classList.add('hidden');
-                kvEl.classList.remove('hidden');
-                const kvs = [
-                    ['I.1 Tỷ lệ chết', d.i1Mort], ['I.2 Cám ăn hiện tại (TT/TC)', d.i2Feed],
-                    ['I.3 Hô hấp / Tiêu chảy / Chân móng / Sốt', `HH: ${d.i3Resp || '—'} • TC: ${d.i3Diarrhea || '—'} • CM: ${d.i3Hoof || '—'} • Sốt: ${d.i3Fever || '—'}`],
-                    ['I.4 XN trước đó & Sức khỏe nuôi', `${d.i4PrevTest || '—'} • ${d.i4Health || '—'}`],
-                    ['II. Chuồng khác (Nguồn / Cám / Chết)', `${d.ii1Source || '—'} • ${d.ii2Feed || '—'} • ${d.ii3Mort || '—'}`]
-                ];
-                kvEl.innerHTML = kvs.map(([k, v]) => `<div class="preview-kv-row"><span class="preview-kv-key">${k}</span><span class="preview-kv-val">${escapeHTML(v || '—')}</span></div>`).join('');
-                footEl.innerHTML = `<div><strong>Xác nhận:</strong> KS: ${escapeHTML(d.sign1Name || '—')} • BS vùng: ${escapeHTML(d.sign2Name || '—')} • Lấy mẫu: ${escapeHTML(d.sign3Name || '—')}</div>`;
-            } else if (fileObj.type === 'cg') {
-                const d = fileObj.raw;
-                metaEl.innerHTML = `<div class="preview-meta-grid">${cell('Tên trại', d.farmName)}${cell('Code trại', d.farmCode)}${cell('Chuồng chuyển', d.transferBarn)}${cell('Tuần tuổi', d.ageWeeks)}</div>`;
-                tableWrap.classList.add('hidden');
-                kvEl.classList.remove('hidden');
-                const kvs = [
-                    ['Ngày lấy mẫu & Số lượng mẫu', `${formatDisplayDate(d.sampleDate)} • ${d.sampleCount || '—'}`],
-                    ['PCR PRRS (Máu / Nước bọt) & PED', `Máu: ${d.pcrPrrsBlood === 'pos' ? 'Dương tính' : 'Âm tính'} • Bọt: ${d.pcrPrrsSaliva === 'pos' ? 'Dương tính' : 'Âm tính'} • PED: ${d.pcrPedSaliva === 'pos' ? 'Dương tính' : 'Âm tính'}`],
-                    ['2.1 Cám ăn & Tỷ lệ chết', `${d.s21Feed || '—'} • Chết: ${d.s21Mort || '—'}`],
-                    ['Ý kiến BS phụ trách', d.vetOpinion]
-                ];
-                kvEl.innerHTML = kvs.map(([k, v]) => `<div class="preview-kv-row"><span class="preview-kv-key">${k}</span><span class="preview-kv-val">${escapeHTML(v || '—')}</span></div>`).join('');
-                footEl.innerHTML = `<div><strong>Xác nhận:</strong> ${escapeHTML(d.leftName || '—')} • ${escapeHTML(d.rightName || '—')}</div>`;
-            } else if (fileObj.type === 'pc') {
-                const s = fileObj.raw;
-                const t = pcCalcSlipTotals(s);
-                metaEl.innerHTML = `<div class="preview-meta-grid">${cell('Bên giao → Bên nhận', `${s.giltName || '—'} → ${s.sowName || s.sowCode || '—'}`, 'span-2')}${cell('Tổng con', `${t.totalPigs} con`)}${cell('Tổng TL heo', `${pcFmtNum(t.totalNet)} kg (${pcFmtNum(t.avgPerPig)} kg/c)`, 'highlight')}${cell('Số xe / Niêm chì', `${s.truckNo || '—'} / ${s.swnCode || '—'}`, 'span-2')}</div>`;
-                tableWrap.classList.remove('hidden');
-                kvEl.classList.add('hidden');
-                thead.innerHTML = '<tr><th style="text-align:center;width:34px;">STT</th><th>Số tai</th><th>SL</th><th>TL Heo</th></tr>';
-                tbody.innerHTML = (s.rows || []).map((r, idx) => {
-                    const net = t.isTruck ? 'Cân xe' : `${pcFmtNum((Number(r.gross) || 0) - (Number(r.tare) || 0))} kg`;
-                    return `<tr><td class="col-stt">${idx + 1}</td><td>${escapeHTML(r.ear || '—')}</td><td>${r.qty || 1}</td><td class="col-res">${net}</td></tr>`;
-                }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Cân tổng cả xe (không nhập số tai riêng)</td></tr>';
-                footEl.innerHTML = `<div><strong>Ký nhận:</strong> KT: ${escapeHTML(s.signTech || '—')} • Giao: ${escapeHTML(s.signSender || '—')} • Nhận: ${escapeHTML(s.signReceiver || '—')}</div>`;
-            }
-        }
-
-        window.reportSelectFile = function(key) {
-            reportSelectedKey = key;
-            renderReport();
-            document.getElementById('vertical-preview-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        };
-
-        window.reportEditFile = function(key) {
-            showToast('File đã lưu và khóa, không thể chỉnh sửa', 'error');
-        };
-
-        window.reportExportFile = function(key, fmt) {
-            const [type, id] = key.split(':');
-            if (type === 'eval') {
-                if (fmt === 'xlsx') exportSingleVerticalExcel(id); else exportSingleVerticalPDF(id);
-            } else if (type === 'lm') {
-                const r = lmRecords.find(x => x.id === id);
-                if (r) { if (fmt === 'xlsx') exportLmExcel(r); else exportLmPDF(r); }
-            } else if (type === 'cg') {
-                const r = cgRecords.find(x => x.id === id);
-                if (r) { if (fmt === 'xlsx') exportCgExcel(r); else exportCgPDF(r); }
-            } else if (type === 'pc') {
-                if (fmt === 'xlsx') exportPcExcel(id); else exportPcPDF(id);
-            }
-        };
-
-        window.reportDeleteFile = function(key) {
-            const [type, id] = key.split(':');
-            if (type === 'eval') openDeleteModal(id);
-            else if (type === 'lm') lmDeleteRecord(id);
-            else if (type === 'cg') cgDeleteRecord(id);
-            else if (type === 'pc') pcAskDeleteSlip(id);
-        };
-
-        // ==========================================
-        // MODAL XÓA PHIẾU DỊCH TỄ
-        // ==========================================
-        const deleteModal = document.getElementById('delete-modal');
-
-        window.openDeleteModal = function(id) {
-            const item = evaluations.find(e => e.id === id);
-            if (!item) return;
-            pendingDeleteId = id;
-            document.getElementById('delete-farm-name').textContent = `Trại "${item.farmName}" (${formatDisplayDate(item.date)})`;
-            deleteModal.classList.add('open');
-        };
-
-        function closeDeleteModal() {
-            pendingDeleteId = null;
-            deleteModal.classList.remove('open');
+            document.querySelectorAll('[data-nh-count]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    nhState.barnCount = Number(btn.dataset.nhCount) === 1 ? 1 : 2;
+                    nhSaveState();
+                    nhRenderBarns();
+                });
+            });
         }
 
         // ==========================================
@@ -8674,16 +9252,17 @@
         let deferredInstallPrompt = null;
         function initAndroidPwaSupport() {
             try {
-                const iconHref = document.getElementById('app-favicon').getAttribute('href');
+                const iconEl = document.getElementById('app-favicon');
+                const iconHref = iconEl ? iconEl.getAttribute('href') : '';
                 const manifest = {
-                    name: 'Hệ Thống Báo Cáo Chọn Giống',
-                    short_name: 'Chọn Giống',
+                    name: 'BÁO CÁO CHỌN GIỐNG',
+                    short_name: 'BCHBGiong',
                     start_url: '.',
                     display: 'standalone',
                     background_color: '#f1f5f9',
                     theme_color: '#14532d',
                     orientation: 'portrait',
-                    icons: [{ src: iconHref, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' }]
+                    icons: iconHref ? [{ src: iconHref, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' }] : []
                 };
                 const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
                 const link = document.createElement('link');
@@ -8790,92 +9369,414 @@
             btn.addEventListener('click', () => switchTab(btn.dataset.goTab));
         });
 
-        document.getElementById('header-back-btn').addEventListener('click', () => switchTab('home'));
+        const headerBackBtn = document.getElementById('header-back-btn');
+        if (headerBackBtn) headerBackBtn.addEventListener('click', () => switchTab('home'));
 
-        document.getElementById('eval-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const id = document.getElementById('eval-id').value;
-            const farmName = document.getElementById('farm-name').value.trim();
-            const address = document.getElementById('farm-address').value.trim();
-            const date = document.getElementById('eval-date').value || getTodayStr(0);
-            const barnWorkers = document.getElementById('barn-workers').value.trim();
-            const pigSource = document.getElementById('pig-source').value.trim();
-            const evaluator = document.getElementById('evaluator').value.trim();
-            const notes = document.getElementById('eval-notes').value.trim();
-            const engineerOpinion = document.getElementById('engineer-opinion').value.trim();
-            const proposalEl = document.querySelector('input[name="proposal"]:checked');
-            const proposal = proposalEl ? proposalEl.value : '';
+        const evalFormEl = document.getElementById('eval-form');
+        if (evalFormEl) {
+            evalFormEl.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const id = document.getElementById('eval-id').value;
+                const farmName = document.getElementById('farm-name').value.trim();
+                const address = document.getElementById('farm-address').value.trim();
+                const date = document.getElementById('eval-date').value || getTodayStr(0);
+                const barnWorkers = document.getElementById('barn-workers').value.trim();
+                const pigSource = document.getElementById('pig-source').value.trim();
+                const evaluator = document.getElementById('evaluator').value.trim();
+                const notes = document.getElementById('eval-notes').value.trim();
+                const engineerOpinion = document.getElementById('engineer-opinion').value.trim();
+                const proposalEl = document.querySelector('input[name="proposal"]:checked');
+                const proposal = proposalEl ? proposalEl.value : '';
 
-            if (!farmName) { showToast('Vui lòng nhập Tên trại / Chủ trại', 'error'); document.getElementById('farm-name').focus(); return; }
-            if (!proposal) { showToast('Vui lòng chọn Kết luận đề xuất ở Phần C', 'error'); return; }
+                if (!farmName) { showToast('Vui lòng nhập Tên trại / Chủ trại', 'error'); document.getElementById('farm-name').focus(); return; }
+                if (!proposal) { showToast('Vui lòng chọn Kết luận đề xuất ở Phần C', 'error'); return; }
 
-            const answers = {};
-            CRITERIA_LIST.forEach(c => {
-                const checked = document.querySelector(`input[name="crit_${c.id}"]:checked`);
-                if (checked) answers[c.id] = checked.value;
-            });
-            const sc = computeEvaluationScore(answers);
+                const answers = {};
+                CRITERIA_LIST.forEach(c => {
+                    const checked = document.querySelector(`input[name="crit_${c.id}"]:checked`);
+                    if (checked) answers[c.id] = checked.value;
+                });
+                const sc = computeEvaluationScore(answers);
 
-            const savedRecord = {
-                id: 'eval-' + Date.now(),
-                locked: true,
-                farmName, address, date, barnWorkers, pigSource, evaluator,
-                proposal, notes, engineerOpinion, answers,
-                sigEngineer: evalSigEngineer, sigEvaluator: evalSigEvaluator,
-                totalScore: sc.score, synced: false, createdAt: Date.now()
-            };
-            evaluations.unshift(savedRecord);
-
-            saveData();
-            updateHomeMenuCounts();
-            resetForm();
-            openLockedFileInReport(`eval:${savedRecord.id}`, `Đã lưu & khóa phiếu (${fmtPts(sc.score)}/100đ)`);
-
-            if (savedRecord && getSyncUrl()) {
-                const ok = await pushActionToCloud({ action: 'save', record: savedRecord });
-                if (ok) {
-                    const savedIdx = evaluations.findIndex(x => x.id === savedRecord.id);
-                    if (savedIdx >= 0) { evaluations[savedIdx].synced = true; saveData(); }
+                let savedRecord = null;
+                if (id) {
+                    const idx = evaluations.findIndex(item => item.id === id);
+                    if (idx !== -1) {
+                        evaluations[idx] = {
+                            ...evaluations[idx],
+                            farmName, address, date, barnWorkers, pigSource, evaluator,
+                            proposal, notes, engineerOpinion, answers,
+                            sigEngineer: evalSigEngineer, sigEvaluator: evalSigEvaluator,
+                            totalScore: sc.score, locked: false, synced: false
+                        };
+                        savedRecord = evaluations[idx];
+                        showToast(`Đã cập nhật phiếu (${fmtPts(sc.score)}/100đ)`);
+                    }
+                } else {
+                    savedRecord = {
+                        id: 'eval-' + Date.now(),
+                        locked: false,
+                        farmName, address, date, barnWorkers, pigSource, evaluator,
+                        proposal, notes, engineerOpinion, answers,
+                        sigEngineer: evalSigEngineer, sigEvaluator: evalSigEvaluator,
+                        totalScore: sc.score, synced: false, createdAt: Date.now()
+                    };
+                    evaluations.unshift(savedRecord);
+                    showToast(`Đã lưu phiếu (${fmtPts(sc.score)}/100đ)`);
                 }
-            }
-        });
 
-        document.getElementById('cancel-edit-btn').addEventListener('click', () => { resetForm(); switchTab('home'); });
-        document.querySelectorAll('input[name="proposal"]').forEach(r => r.addEventListener('change', () => { userOverrodeProposal = true; }));
-        document.getElementById('apply-suggest-btn').addEventListener('click', () => {
-            const ans = {};
-            CRITERIA_LIST.forEach(c => {
-                const checked = document.querySelector(`input[name="crit_${c.id}"]:checked`);
-                if (checked) ans[c.id] = checked.value;
+                saveData();
+                updateHomeMenuCounts();
+                resetForm();
+                if (savedRecord) reportSelectedKey = `eval:${savedRecord.id}`;
+                switchTab('report');
+
+                if (savedRecord && getSyncUrl()) {
+                    const ok = await pushActionToCloud({ action: 'save', record: savedRecord });
+                    if (ok) {
+                        const savedIdx = evaluations.findIndex(x => x.id === savedRecord.id);
+                        if (savedIdx >= 0) { evaluations[savedIdx].synced = true; saveData(); }
+                    }
+                }
             });
-            const sc = computeEvaluationScore(ans);
-            userOverrodeProposal = false;
-            setProposalRadio(sc.suggestedProposal);
-            showToast(`Đã áp dụng: ${sc.suggestedProposal} (${fmtPts(sc.score)}/100đ)`);
-        });
+        }
+
+        const cancelEditBtn = document.getElementById('cancel-edit-btn');
+        if (cancelEditBtn) cancelEditBtn.addEventListener('click', () => { resetForm(); switchTab('home'); });
+        document.querySelectorAll('input[name="proposal"]').forEach(r => r.addEventListener('change', () => { userOverrodeProposal = true; }));
+        const applySuggestBtn = document.getElementById('apply-suggest-btn');
+        if (applySuggestBtn) {
+            applySuggestBtn.addEventListener('click', () => {
+                const ans = {};
+                CRITERIA_LIST.forEach(c => {
+                    const checked = document.querySelector(`input[name="crit_${c.id}"]:checked`);
+                    if (checked) ans[c.id] = checked.value;
+                });
+                const sc = computeEvaluationScore(ans);
+                userOverrodeProposal = false;
+                setProposalRadio(sc.suggestedProposal);
+                showToast(`Đã áp dụng: ${sc.suggestedProposal} (${fmtPts(sc.score)}/100đ)`);
+            });
+        }
 
         setupSignaturePad('eval-canvas-sig-eng', 'eval-clear-sig-eng', 'eval-upload-sig-eng', (url) => { evalSigEngineer = url; });
         setupSignaturePad('eval-canvas-sig-eval', 'eval-clear-sig-eval', 'eval-upload-sig-eval', (url) => { evalSigEvaluator = url; });
 
-        document.getElementById('cancel-delete-btn').addEventListener('click', closeDeleteModal);
-        deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
-        document.getElementById('confirm-delete-btn').addEventListener('click', () => {
-            if (!pendingDeleteId) return;
-            const deletedId = pendingDeleteId;
-            evaluations = evaluations.filter(e => e.id !== deletedId);
-            saveData();
-            updateHomeMenuCounts();
-            if (getSyncUrl()) pushActionToCloud({ action: 'delete', id: deletedId }, true);
-            if (document.getElementById('tab-report').classList.contains('active')) renderReport();
-            closeDeleteModal();
-            showToast('Đã xóa phiếu đánh giá');
-        });
+        const deleteModal = document.getElementById('delete-modal');
+
+        // ==========================================
+        // TAB 3: TỔNG HỢP FILE & XEM NHANH PHIẾU DỌC
+        // ==========================================
+        let reportFilterType = 'all';
+        let reportSearchQuery = '';
+        let reportSelectedKey = '';
+
+        function getAllCombinedReportFiles() {
+            const items = [];
+            evaluations.forEach(e => {
+                const sc = computeEvaluationScore(e.answers);
+                items.push({
+                    key: `eval:${e.id}`, type: 'eval', id: e.id,
+                    title: e.farmName || 'Trại chưa đặt tên',
+                    date: e.date || '', createdAt: e.createdAt || 0,
+                    tag: 'Dịch tễ', tagClass: 'tag-eval', cardClass: 'card-eval',
+                    chip1: `${fmtPts(sc.score)}/100đ`, chip2: e.proposal || 'Chưa kết luận',
+                    searchText: `${e.farmName} ${e.address} ${e.pigSource} ${e.date}`.toLowerCase(),
+                    raw: e
+                });
+            });
+            lmRecords.forEach(r => {
+                items.push({
+                    key: `lm:${r.id}`, type: 'lm', id: r.id,
+                    title: r.farm || 'Trại chưa đặt tên',
+                    date: r.date || '', createdAt: r.createdAt || 0,
+                    tag: 'Lấy mẫu', tagClass: 'tag-lm', cardClass: 'card-lm',
+                    chip1: r.barn || '—', chip2: r.age || 'Trước lấy mẫu',
+                    searchText: `${r.farm} ${r.address} ${r.barn} ${r.date}`.toLowerCase(),
+                    raw: r
+                });
+            });
+            cgRecords.forEach(r => {
+                items.push({
+                    key: `cg:${r.id}`, type: 'cg', id: r.id,
+                    title: r.farmName || 'Trại chưa đặt tên',
+                    date: r.transferDate || '', createdAt: r.createdAt || 0,
+                    tag: 'Chuyển giống', tagClass: 'tag-cg', cardClass: 'card-cg',
+                    chip1: r.transferBarn || '—', chip2: r.farmCode || 'ĐGSK giống',
+                    searchText: `${r.farmName} ${r.farmCode} ${r.address} ${r.transferDate}`.toLowerCase(),
+                    raw: r
+                });
+            });
+            pcSlips.forEach(s => {
+                const t = pcCalcSlipTotals(s);
+                items.push({
+                    key: `pc:${s.id}`, type: 'pc', id: s.id,
+                    title: `${s.giltName || 'Trại hậu bị'} → ${s.sowName || s.sowCode || 'Trại nái'}`,
+                    date: s.catchDate || '', createdAt: s.createdAt || 0,
+                    tag: 'Phiếu cân', tagClass: 'tag-pc', cardClass: 'card-pc',
+                    chip1: `${t.totalPigs} con • ${pcFmtNum(t.totalNet)} kg`, chip2: s.truckNo ? `Xe ${s.truckNo}` : (s.slipNo || 'Phiếu cân'),
+                    searchText: `${s.giltName} ${s.sowName} ${s.truckNo} ${s.slipNo} ${s.catchDate}`.toLowerCase(),
+                    raw: s
+                });
+            });
+            return items.sort((a, b) => String(b.date).localeCompare(String(a.date)) || b.createdAt - a.createdAt);
+        }
+
+        function setReportFilter(type) {
+            reportFilterType = type;
+            document.querySelectorAll('[data-rep-filter]').forEach(b => b.classList.toggle('active', b.dataset.repFilter === type));
+            document.querySelectorAll('[data-rep-kpi]').forEach(k => k.classList.toggle('kpi-active', k.dataset.repKpi === type));
+            renderReport();
+        }
+
+        window.openLockedFileInReport = function(key, toastMsg = '') {
+            reportFilterType = 'all';
+            reportSearchQuery = '';
+            const searchEl = document.getElementById('report-search-input');
+            if (searchEl) searchEl.value = '';
+            document.querySelectorAll('[data-rep-filter]').forEach(b => b.classList.toggle('active', b.dataset.repFilter === 'all'));
+            document.querySelectorAll('[data-rep-kpi]').forEach(k => k.classList.toggle('kpi-active', k.dataset.repKpi === 'all'));
+            reportSelectedKey = key;
+            switchTab('report');
+            if (toastMsg) showToast(toastMsg);
+        };
+
+        function renderVerticalPreview(fileObj) {
+            const card = document.getElementById('vertical-preview-card');
+            if (!card) return;
+            if (!fileObj) { card.classList.add('hidden'); return; }
+            card.classList.remove('hidden');
+
+            const metaEl = document.getElementById('vertical-preview-meta');
+            const tableWrap = document.getElementById('vertical-preview-table-wrap');
+            const thead = document.getElementById('vertical-preview-thead');
+            const tbody = document.getElementById('vertical-preview-body');
+            const kvEl = document.getElementById('vertical-preview-kv');
+            const footEl = document.getElementById('vertical-preview-footer');
+            const badgeEl = document.getElementById('preview-badge');
+            const lockBanner = document.getElementById('preview-locked-banner');
+            const isLocked = fileObj.type === 'pc';
+            if (lockBanner) lockBanner.classList.toggle('hidden', !isLocked);
+
+            const titleEl = document.getElementById('preview-doc-title');
+            const subEl = document.getElementById('preview-doc-sub');
+            if (titleEl) titleEl.textContent = fileObj.title;
+            if (subEl) subEl.textContent = `${fileObj.tag} • Ngày ${formatDisplayDate(fileObj.date)}${isLocked ? ' • 🔒 Đã khóa chỉnh sửa' : ''}`;
+            if (badgeEl) {
+                badgeEl.className = `report-type-tag ${fileObj.tagClass}`;
+                badgeEl.textContent = fileObj.tag;
+            }
+
+            const cell = (lbl, val, cls = '') => `<div class="preview-meta-cell ${cls}"><span class="preview-meta-lbl">${lbl}</span><span class="preview-meta-val">${escapeHTML(val || '—')}</span></div>`;
+
+            if (fileObj.type === 'eval') {
+                const it = fileObj.raw;
+                const sc = computeEvaluationScore(it.answers);
+                if (metaEl) metaEl.innerHTML = `<div class="preview-meta-grid">${cell('Trại / Chủ trại', it.farmName, 'span-2')}${cell('Ngày đánh giá', formatDisplayDate(it.date))}${cell('Tổng điểm ATSH', `${fmtPts(sc.score)} / 100 điểm`, 'highlight')}${cell('Đề xuất', it.proposal, 'span-2 highlight')}</div>`;
+                if (tableWrap) tableWrap.classList.remove('hidden');
+                if (kvEl) kvEl.classList.add('hidden');
+                if (thead) thead.innerHTML = '<tr><th style="text-align:center;width:34px;">STT</th><th>Nội dung đánh giá</th><th style="width:28%;">Kết quả</th><th style="text-align:center;width:52px;">Điểm</th></tr>';
+                if (tbody) tbody.innerHTML = CRITERIA_LIST.map(c => {
+                    const ans = (it.answers && it.answers[c.id]) ? it.answers[c.id] : '';
+                    const pts = ans ? getOptionPoints(c.id, ans) : 0;
+                    return `<tr><td class="col-stt">${c.id}</td><td>${escapeHTML(c.text)}</td><td class="col-res">${escapeHTML(ans || '—')}</td><td class="col-pts">${fmtPts(pts)}/${fmtPts(c.maxPts)}</td></tr>`;
+                }).join('');
+                if (footEl) footEl.innerHTML = `<div><strong>Ghi chú:</strong> <span class="preview-note-text">${escapeHTML(it.notes || 'Không có')}</span></div><div><strong>Ý kiến kỹ sư:</strong> <span class="preview-note-text">${escapeHTML(it.engineerOpinion || '—')}</span></div>`;
+            } else if (fileObj.type === 'lm') {
+                const d = fileObj.raw;
+                if (metaEl) metaEl.innerHTML = `<div class="preview-meta-grid">${cell('Trại HB', d.farm, 'span-2')}${cell('Chuồng lấy mẫu', d.barn)}${cell('Tuần tuổi', d.age)}${cell('Người lấy mẫu', d.sampler, 'span-2')}</div>`;
+                if (tableWrap) tableWrap.classList.add('hidden');
+                if (kvEl) {
+                    kvEl.classList.remove('hidden');
+                    const kvs = [
+                        ['I.1 Tỷ lệ chết', d.i1Mort], ['I.2 Cám ăn hiện tại (TT/TC)', d.i2Feed],
+                        ['I.3 Hô hấp / Tiêu chảy / Chân móng / Sốt', `HH: ${d.i3Resp || '—'} • TC: ${d.i3Diarrhea || '—'} • CM: ${d.i3Hoof || '—'} • Sốt: ${d.i3Fever || '—'}`],
+                        ['I.4 XN trước đó & Sức khỏe nuôi', `${d.i4PrevTest || '—'} • ${d.i4Health || '—'}`],
+                        ['II. Chuồng khác (Nguồn / Cám / Chết)', `${d.ii1Source || '—'} • ${d.ii2Feed || '—'} • ${d.ii3Mort || '—'}`]
+                    ];
+                    kvEl.innerHTML = kvs.map(([k, v]) => `<div class="preview-kv-row"><span class="preview-kv-key">${k}</span><span class="preview-kv-val">${escapeHTML(v || '—')}</span></div>`).join('');
+                }
+                if (footEl) footEl.innerHTML = `<div><strong>Xác nhận:</strong> KS: ${escapeHTML(d.sign1Name || '—')} • BS vùng: ${escapeHTML(d.sign2Name || '—')} • Lấy mẫu: ${escapeHTML(d.sign3Name || '—')}</div>`;
+            } else if (fileObj.type === 'cg') {
+                const d = fileObj.raw;
+                if (metaEl) metaEl.innerHTML = `<div class="preview-meta-grid">${cell('Tên trại', d.farmName)}${cell('Code trại', d.farmCode)}${cell('Chuồng chuyển', d.transferBarn)}${cell('Tuần tuổi', d.ageWeeks)}</div>`;
+                if (tableWrap) tableWrap.classList.add('hidden');
+                if (kvEl) {
+                    kvEl.classList.remove('hidden');
+                    const kvs = [
+                        ['Ngày lấy mẫu & Số lượng mẫu', `${formatDisplayDate(d.sampleDate)} • ${d.sampleCount || '—'}`],
+                        ['PCR PRRS (Máu / Nước bọt) & PED', `Máu: ${d.pcrPrrsBlood === 'pos' ? 'Dương tính' : 'Âm tính'} • Bọt: ${d.pcrPrrsSaliva === 'pos' ? 'Dương tính' : 'Âm tính'} • PED: ${d.pcrPedSaliva === 'pos' ? 'Dương tính' : 'Âm tính'}`],
+                        ['2.1 Cám ăn & Tỷ lệ chết', `${d.s21Feed || '—'} • Chết: ${d.s21Mort || '—'}`],
+                        ['Ý kiến BS phụ trách', d.vetOpinion]
+                    ];
+                    kvEl.innerHTML = kvs.map(([k, v]) => `<div class="preview-kv-row"><span class="preview-kv-key">${k}</span><span class="preview-kv-val">${escapeHTML(v || '—')}</span></div>`).join('');
+                }
+                if (footEl) footEl.innerHTML = `<div><strong>Xác nhận:</strong> ${escapeHTML(d.leftName || '—')} • ${escapeHTML(d.rightName || '—')}</div>`;
+            } else if (fileObj.type === 'pc') {
+                const s = fileObj.raw;
+                const t = pcCalcSlipTotals(s);
+                if (metaEl) metaEl.innerHTML = `<div class="preview-meta-grid">${cell('Bên giao → Bên nhận', `${s.giltName || '—'} → ${s.sowName || s.sowCode || '—'}`, 'span-2')}${cell('Tổng con', `${t.totalPigs} con`)}${cell('Tổng TL heo', `${pcFmtNum(t.totalNet)} kg (${pcFmtNum(t.avgPerPig)} kg/c)`, 'highlight')}${cell('Số xe / Niêm chì', `${s.truckNo || '—'} / ${s.swnCode || '—'}`, 'span-2')}</div>`;
+                if (tableWrap) tableWrap.classList.remove('hidden');
+                if (kvEl) kvEl.classList.add('hidden');
+                if (thead) thead.innerHTML = '<tr><th style="text-align:center;width:34px;">STT</th><th>Số tai</th><th>SL</th><th>TL Heo</th></tr>';
+                if (tbody) tbody.innerHTML = (s.rows || []).map((r, idx) => {
+                    const net = t.isTruck ? 'Cân xe' : `${pcFmtNum((Number(r.gross) || 0) - (Number(r.tare) || 0))} kg`;
+                    return `<tr><td class="col-stt">${idx + 1}</td><td>${escapeHTML(r.ear || '—')}</td><td>${r.qty || 1}</td><td class="col-res">${net}</td></tr>`;
+                }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Cân tổng cả xe (không nhập số tai riêng)</td></tr>';
+                if (footEl) footEl.innerHTML = `<div><strong>Ký nhận:</strong> KT: ${escapeHTML(s.signTech || '—')} • Giao: ${escapeHTML(s.signSender || '—')} • Nhận: ${escapeHTML(s.signReceiver || '—')}</div>`;
+            }
+        }
+
+        function renderReport() {
+            const all = getAllCombinedReportFiles();
+            const cEval = evaluations.length, cLm = lmRecords.length, cCg = cgRecords.length, cPc = pcSlips.length;
+            const cAll = all.length;
+
+            const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setT('rep-kpi-all', cAll); setT('rep-kpi-eval', cEval); setT('rep-kpi-lm', cLm); setT('rep-kpi-cg', cCg); setT('rep-kpi-pc', cPc);
+            setT('rep-cnt-all', cAll); setT('rep-cnt-eval', cEval); setT('rep-cnt-lm', cLm); setT('rep-cnt-cg', cCg); setT('rep-cnt-pc', cPc);
+
+            const filtered = all.filter(it => {
+                if (reportFilterType !== 'all' && it.type !== reportFilterType) return false;
+                if (reportSearchQuery && !it.searchText.includes(reportSearchQuery.toLowerCase())) return false;
+                return true;
+            });
+
+            const listEl = document.getElementById('report-all-list');
+            const emptyEl = document.getElementById('report-empty-state');
+            const previewCard = document.getElementById('vertical-preview-card');
+            const selEl = document.getElementById('report-farm-select');
+            if (!listEl || !emptyEl || !previewCard) return;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.classList.add('show');
+                previewCard.classList.add('hidden');
+                return;
+            }
+
+            emptyEl.classList.remove('show');
+            if (!reportSelectedKey || !filtered.some(x => x.key === reportSelectedKey)) {
+                reportSelectedKey = filtered[0].key;
+            }
+            if (selEl) {
+                selEl.innerHTML = filtered.map(it => `<option value="${escapeHTML(it.key)}">${escapeHTML(it.title)}</option>`).join('');
+                selEl.value = reportSelectedKey;
+            }
+
+            listEl.innerHTML = filtered.map(it => {
+                const isLocked = it.type === 'pc';
+                return `
+                <article class="report-file-card ${it.cardClass} ${it.key === reportSelectedKey ? 'selected-file' : ''}">
+                    <div class="report-file-top">
+                        <div class="report-file-title">${escapeHTML(it.title)}</div>
+                        <span class="report-type-tag ${it.tagClass}">${it.tag}</span>
+                    </div>
+                    <div class="report-file-chips">
+                        <span class="report-info-chip">📅 ${formatDisplayDate(it.date)}</span>
+                        <span class="report-info-chip chip-accent">${escapeHTML(it.chip1)}</span>
+                        <span class="report-info-chip">${escapeHTML(it.chip2)}</span>
+                        ${isLocked ? '<span class="report-info-chip chip-locked">🔒 Đã khóa</span>' : ''}
+                    </div>
+                    <div class="report-file-actions" style="${isLocked ? 'grid-template-columns:1fr 1fr 1fr 36px;' : 'grid-template-columns:1fr 1fr 1fr 1fr 36px;'}">
+                        <button type="button" class="action-btn" onclick="reportSelectFile('${escapeHTML(it.key)}')">Xem</button>
+                        ${isLocked ? '' : `<button type="button" class="action-btn edit" onclick="reportEditFile('${escapeHTML(it.key)}')">Sửa</button>`}
+                        <button type="button" class="action-btn export-quick" onclick="reportExportFile('${escapeHTML(it.key)}', 'xlsx')">Excel</button>
+                        <button type="button" class="action-btn export-pdf" onclick="reportExportFile('${escapeHTML(it.key)}', 'pdf')">PDF</button>
+                        <button type="button" class="action-btn delete" onclick="reportDeleteFile('${escapeHTML(it.key)}')" aria-label="Xóa">✕</button>
+                    </div>
+                </article>`;
+            }).join('');
+
+            renderVerticalPreview(filtered.find(x => x.key === reportSelectedKey) || filtered[0]);
+        }
+
+        window.reportSelectFile = function(key) {
+            reportSelectedKey = key;
+            renderReport();
+            const card = document.getElementById('vertical-preview-card');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        window.reportEditFile = function(key) {
+            const [type, id] = key.split(':');
+            if (type === 'pc') {
+                showToast('Phiếu cân heo đã lưu và khóa, không thể chỉnh sửa', 'error');
+                return;
+            }
+            if (type === 'eval') editEval(id);
+            else if (type === 'lm') { lmOpenRecord(id); switchTab('laymau'); }
+            else if (type === 'cg') { cgOpenRecord(id); switchTab('chuyengiong'); }
+        };
+
+        window.reportExportFile = function(key, fmt) {
+            const [type, id] = key.split(':');
+            if (type === 'eval') {
+                if (fmt === 'xlsx') exportSingleVerticalExcel(id); else exportSingleVerticalPDF(id);
+            } else if (type === 'lm') {
+                const r = lmRecords.find(x => x.id === id);
+                if (r) { if (fmt === 'xlsx') exportLmExcel(r); else exportLmPDF(r); }
+            } else if (type === 'cg') {
+                const r = cgRecords.find(x => x.id === id);
+                if (r) { if (fmt === 'xlsx') exportCgExcel(r); else exportCgPDF(r); }
+            } else if (type === 'pc') {
+                if (fmt === 'xlsx') exportPcExcel(id); else exportPcPDF(id);
+            }
+        };
+
+        window.reportDeleteFile = function(key) {
+            const [type, id] = key.split(':');
+            if (type === 'eval') openDeleteModal(id);
+            else if (type === 'lm') lmDeleteRecord(id);
+            else if (type === 'cg') cgDeleteRecord(id);
+            else if (type === 'pc') pcAskDeleteSlip(id);
+        };
+
+        window.openDeleteModal = function(id) {
+            const item = evaluations.find(e => e.id === id);
+            if (!item || !deleteModal) return;
+            pendingDeleteId = id;
+            const farmNameEl = document.getElementById('delete-farm-name');
+            if (farmNameEl) {
+                farmNameEl.textContent = `Trại "${item.farmName}" (${formatDisplayDate(item.date)})`;
+            }
+            deleteModal.classList.add('open');
+        };
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            if (deleteModal) deleteModal.classList.remove('open');
+        }
+
+        const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+        if (cancelDeleteBtn) cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+        if (typeof deleteModal !== 'undefined' && deleteModal) {
+            deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
+        }
+        const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+        if (confirmDeleteBtn) {
+            confirmDeleteBtn.addEventListener('click', () => {
+                if (!pendingDeleteId) return;
+                const deletedId = pendingDeleteId;
+                evaluations = evaluations.filter(e => e.id !== deletedId);
+                saveData();
+                updateHomeMenuCounts();
+                if (getSyncUrl()) pushActionToCloud({ action: 'delete', id: deletedId }, true);
+                const reportTabEl = document.getElementById('tab-report');
+                if (reportTabEl && reportTabEl.classList.contains('active') && typeof renderReport === 'function') renderReport();
+                closeDeleteModal();
+                showToast('Đã xóa phiếu đánh giá');
+            });
+        }
 
         document.querySelectorAll('[data-rep-filter]').forEach(btn => btn.addEventListener('click', () => setReportFilter(btn.dataset.repFilter)));
         document.querySelectorAll('[data-rep-kpi]').forEach(btn => btn.addEventListener('click', () => setReportFilter(btn.dataset.repKpi)));
-        document.getElementById('report-search-input').addEventListener('input', (e) => { reportSearchQuery = e.target.value.trim(); renderReport(); });
-        document.getElementById('export-single-xls-btn').addEventListener('click', () => { if (reportSelectedKey) reportExportFile(reportSelectedKey, 'xlsx'); });
-        document.getElementById('export-single-pdf-btn').addEventListener('click', () => { if (reportSelectedKey) reportExportFile(reportSelectedKey, 'pdf'); });
+        const reportSearchInput = document.getElementById('report-search-input');
+        if (reportSearchInput) reportSearchInput.addEventListener('input', (e) => { reportSearchQuery = e.target.value.trim(); renderReport(); });
+        const exportSingleXlsBtn = document.getElementById('export-single-xls-btn');
+        if (exportSingleXlsBtn) exportSingleXlsBtn.addEventListener('click', () => { if (reportSelectedKey) reportExportFile(reportSelectedKey, 'xlsx'); });
+        const exportSinglePdfBtn = document.getElementById('export-single-pdf-btn');
+        if (exportSinglePdfBtn) exportSinglePdfBtn.addEventListener('click', () => { if (reportSelectedKey) reportExportFile(reportSelectedKey, 'pdf'); });
 
         // Modal Đồng bộ SharePoint / Cloud
         const syncModal = document.getElementById('sync-modal');
@@ -8922,10 +9823,11 @@
         lmInit();
         tcInit();
         pcInit();
+        nhInit();
         initSharedFarmLink();
         updateHomeMenuCounts();
         updateSyncUI('online');
-        initAndroidPwaSupport();
+        if (typeof initAndroidPwaSupport === 'function') initAndroidPwaSupport();
         initAndroidBackButtonSupport();
         if (getSyncUrl() && getSyncProvider(getSyncUrl()) === 'google') {
             syncFromCloud(true);
