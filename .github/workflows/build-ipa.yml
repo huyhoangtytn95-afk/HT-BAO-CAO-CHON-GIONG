@@ -1,4 +1,4 @@
-name: Build iOS IPA - BCHBGiong v0.0.3 (macOS 15 Intel)
+name: Build iOS IPA - BCHBGiong v0.0.3 (iPhone 14+ / iOS 16+)
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
           fi
           pod --version
 
-      - name: 4. Chuẩn bị thư mục web & cài Capacitor iOS
+      - name: 4. Chuẩn bị thư mục web (tối ưu Dynamic Island iPhone 14+) & cài Capacitor iOS
         run: |
           mkdir -p www assets
           if [ ! -f index.html ]; then
@@ -37,6 +37,19 @@ jobs:
             exit 1
           fi
           cp index.html www/index.html
+
+          # Đảm bảo viewport-fit=cover hiển thị đẹp tràn viền trên iPhone 14 / 15 / 16 trở lên
+          node -e '
+            const fs = require("fs");
+            let html = fs.readFileSync("www/index.html", "utf8");
+            if (!html.includes("viewport-fit=cover")) {
+              html = html.replace(
+                /(<meta\s+name=["\x27]viewport["\x27]\s+content=["\x27][^"\x27]+)(["\x27])/i,
+                "$1, viewport-fit=cover$2"
+              );
+              fs.writeFileSync("www/index.html", html, "utf8");
+            }
+          '
 
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6 @capacitor/app@6
@@ -105,13 +118,56 @@ jobs:
           EOF
           node make-icons.js
 
-      - name: 6. Khởi tạo dự án iOS, gắn Icon & cấu hình quyền Info.plist
+      - name: 6. Khởi tạo dự án iOS, nâng chuẩn iOS 16.0 (iPhone 14+) & cấu hình Info.plist
         env:
           LANG: en_US.UTF-8
         run: |
           npx cap add ios
           npx cap sync ios
           npx @capacitor/assets generate --ios
+
+          # Nâng deployment target toàn bộ dự án & CocoaPods lên iOS 16.0 (chuẩn gốc iPhone 14 trở lên)
+          cat << 'EOF' > patch-ios16.js
+          const fs = require('fs');
+
+          const pbxPath = 'ios/App/App.xcodeproj/project.pbxproj';
+          if (fs.existsSync(pbxPath)) {
+            let pbx = fs.readFileSync(pbxPath, 'utf8');
+            pbx = pbx.replace(/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/g, 'IPHONEOS_DEPLOYMENT_TARGET = 16.0;');
+            pbx = pbx.replace(/TARGETED_DEVICE_FAMILY = [^;]+;/g, 'TARGETED_DEVICE_FAMILY = "1,2";');
+            fs.writeFileSync(pbxPath, pbx, 'utf8');
+          }
+
+          const podPath = 'ios/App/Podfile';
+          if (fs.existsSync(podPath)) {
+            let pod = fs.readFileSync(podPath, 'utf8');
+            pod = pod.replace(/platform\s*:ios\s*,\s*['"][^'"]+['"]/, "platform :ios, '16.0'");
+            const hook = `
+            installer.pods_project.targets.each do |target|
+              target.build_configurations.each do |config|
+                config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
+                config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
+                config.build_settings['CODE_SIGNING_REQUIRED'] = 'NO'
+                config.build_settings['ENABLE_BITCODE'] = 'NO'
+                config.build_settings['ONLY_ACTIVE_ARCH'] = 'NO'
+                config.build_settings['ARCHS'] = 'arm64'
+              end
+            end`;
+            if (pod.includes('assertDeploymentTarget(installer)')) {
+              pod = pod.replace('assertDeploymentTarget(installer)', `assertDeploymentTarget(installer)\n${hook}`);
+            } else if (/post_install\s+do\s+\|installer\|/.test(pod)) {
+              pod = pod.replace(/post_install\s+do\s+\|installer\|/, `post_install do |installer|\n${hook}`);
+            } else {
+              pod += `\npost_install do |installer|\n${hook}\nend\n`;
+            }
+            fs.writeFileSync(podPath, pod, 'utf8');
+          }
+          EOF
+          node patch-ios16.js
+
+          if [ -f ios/App/Podfile ]; then
+            (cd ios/App && pod install)
+          fi
 
           PLIST="ios/App/App/Info.plist"
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName BCHBGiong" "$PLIST" || \
@@ -122,6 +178,22 @@ jobs:
 
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 3" "$PLIST" || \
           /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string 3" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Set :MinimumOSVersion 16.0" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Add :MinimumOSVersion string 16.0" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Set :LSRequiresIPhoneOS true" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Add :LSRequiresIPhoneOS bool true" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST"
+
+          # Chỉ khai báo thuần 64-bit arm64 cho iPhone 14+ (bỏ armv7 cũ nếu có)
+          /usr/libexec/PlistBuddy -c "Delete :UIRequiredDeviceCapabilities" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :UIRequiredDeviceCapabilities array" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :UIRequiredDeviceCapabilities:0 string arm64" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Delete :UISupportedDevices" "$PLIST" 2>/dev/null || true
 
           /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Ứng dụng cần truy cập thư viện ảnh để tải ảnh chữ ký lên phiếu báo cáo.'" "$PLIST" || \
           /usr/libexec/PlistBuddy -c "Set :NSPhotoLibraryUsageDescription 'Ứng dụng cần truy cập thư viện ảnh để tải ảnh chữ ký lên phiếu báo cáo.'" "$PLIST"
@@ -135,7 +207,7 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" "$PLIST" || \
           /usr/libexec/PlistBuddy -c "Set :LSSupportsOpeningDocumentsInPlace bool true"
 
-      - name: 7. Biên dịch Archive & đóng gói file .IPA chuẩn (ESign / Sideloadly / AltStore)
+      - name: 7. Biên dịch Archive & đóng gói file .IPA chuẩn iOS 16+ (arm64, không rác __MACOSX)
         run: |
           cd ios/App
           if [ -d "App.xcworkspace" ]; then
@@ -148,13 +220,20 @@ jobs:
               -archivePath build/App.xcarchive \
               ARCHS=arm64 \
               ONLY_ACTIVE_ARCH=NO \
+              IPHONEOS_DEPLOYMENT_TARGET=16.0 \
+              TARGETED_DEVICE_FAMILY="1,2" \
+              ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES=NO \
               MARKETING_VERSION=0.0.3 \
               CURRENT_PROJECT_VERSION=3 \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGNING_IDENTITY="" \
+              CODE_SIGN_STYLE=Manual \
+              DEVELOPMENT_TEAM="" \
+              PROVISIONING_PROFILE_SPECIFIER="" \
               AD_HOC_CODE_SIGNING_ALLOWED=NO \
-              ENABLE_BITCODE=NO
+              ENABLE_BITCODE=NO \
+              ENABLE_USER_SCRIPT_SANDBOXING=NO
           else
             xcodebuild archive \
               -project App.xcodeproj \
@@ -165,13 +244,20 @@ jobs:
               -archivePath build/App.xcarchive \
               ARCHS=arm64 \
               ONLY_ACTIVE_ARCH=NO \
+              IPHONEOS_DEPLOYMENT_TARGET=16.0 \
+              TARGETED_DEVICE_FAMILY="1,2" \
+              ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES=NO \
               MARKETING_VERSION=0.0.3 \
               CURRENT_PROJECT_VERSION=3 \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGNING_IDENTITY="" \
+              CODE_SIGN_STYLE=Manual \
+              DEVELOPMENT_TEAM="" \
+              PROVISIONING_PROFILE_SPECIFIER="" \
               AD_HOC_CODE_SIGNING_ALLOWED=NO \
-              ENABLE_BITCODE=NO
+              ENABLE_BITCODE=NO \
+              ENABLE_USER_SCRIPT_SANDBOXING=NO
           fi
 
           APP_PATH="build/App.xcarchive/Products/Applications/App.app"
@@ -183,24 +269,45 @@ jobs:
             exit 1
           fi
 
-          rm -rf Payload ../../BCHBGiong-v0.0.3.ipa
+          rm -rf Payload ../../BCHBGiong-v0.0.3-iOS16.ipa
           mkdir -p Payload
           cp -a "$APP_PATH" Payload/App.app
 
-          # Dọn sạch chữ ký thừa & file rác để ESign / Sideloadly ký lại mượt mà
+          # Dọn sạch chữ ký thừa, PlugIns/SC_Info, UISupportedDevices & thuộc tính rác macOS
           find Payload/App.app -name "_CodeSignature" -type d -exec rm -rf {} +
+          find Payload/App.app -name "SC_Info" -type d -exec rm -rf {} +
           find Payload/App.app -name "embedded.mobileprovision" -type f -delete
           find Payload/App.app -name ".DS_Store" -type f -delete
+
+          /usr/libexec/PlistBuddy -c "Set :MinimumOSVersion 16.0" Payload/App.app/Info.plist || \
+          /usr/libexec/PlistBuddy -c "Add :MinimumOSVersion string 16.0" Payload/App.app/Info.plist
+          /usr/libexec/PlistBuddy -c "Delete :UISupportedDevices" Payload/App.app/Info.plist 2>/dev/null || true
+          plutil -lint Payload/App.app/Info.plist
+
+          xattr -cr Payload/App.app || true
+
           EXEC_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" Payload/App.app/Info.plist 2>/dev/null || echo "App")
           chmod +x "Payload/App.app/$EXEC_NAME"
 
-          # Đóng gói IPA chuẩn Apple bằng ditto (giữ nguyên symlink & quyền thực thi)
-          ditto -c -k --sequesterRsrc --keepParent Payload ../../BCHBGiong-v0.0.3.ipa
-          ls -lh ../../BCHBGiong-v0.0.3.ipa
+          # Kiểm tra cấu trúc nhị phân arm64 & minos 16.0 trước khi đóng gói
+          echo "=== Kiểm tra kiến trúc arm64 ==="
+          lipo -info "Payload/App.app/$EXEC_NAME"
+          echo "=== Kiểm tra chuẩn iOS tối thiểu (minos 16.0) ==="
+          otool -l "Payload/App.app/$EXEC_NAME" | grep -A 3 "LC_BUILD_VERSION" || true
+          echo "=== Kiểm tra file web & Assets.car ==="
+          ls -lh Payload/App.app/public/index.html Payload/App.app/Assets.car
+          echo "=== Kiểm tra Info.plist ==="
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" Payload/App.app/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :MinimumOSVersion" Payload/App.app/Info.plist
 
-      - name: 8. Xuất file IPA để tải về
+          # Đóng gói IPA chuẩn sạch (không tạo __MACOSX và không dính resource fork)
+          COPYFILE_DISABLE=1 zip -qry -9 ../../BCHBGiong-v0.0.3-iOS16.ipa Payload
+          ls -lh ../../BCHBGiong-v0.0.3-iOS16.ipa
+          unzip -l ../../BCHBGiong-v0.0.3-iOS16.ipa | head -n 30
+
+      - name: 8. Xuất file IPA (iPhone 14+ / iOS 16+) để tải về
         uses: actions/upload-artifact@v4
         with:
-          name: BCHBGiong-v0.0.3-IPA
-          path: BCHBGiong-v0.0.3.ipa
+          name: BCHBGiong-v0.0.3-iOS16-IPA
+          path: BCHBGiong-v0.0.3-iOS16.ipa
           retention-days: 30
